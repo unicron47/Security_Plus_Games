@@ -1,0 +1,4319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    
+    <title>Security+ — Flashcard Engagements</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0c1013; --bg-deep: #080b0e; --panel: #0f151a;
+            --blue: #22d3ee; --green: #39ff8b; --teal: #2dd4bf; --elite: #7cc0ff;
+            --red: #ff3b5c; --purple: #22d3ee; --pink: #39ff8b;
+            --line: #1a3540; --dim: #7c93a0; --text: #eafff8;
+            --font-ui: 'Chakra Petch', system-ui, sans-serif;
+            --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+        }
+        * { box-sizing: border-box; }
+        body {
+            background: var(--bg); color: var(--text); font-family: var(--font-ui);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            height: 100vh; margin: 0; overflow: hidden;
+            background-image:
+              radial-gradient(circle at 50% -12%, rgba(34,211,238,.10), transparent 55%),
+              repeating-linear-gradient(0deg, transparent, transparent 31px, rgba(255,255,255,.02) 32px),
+              repeating-linear-gradient(90deg, transparent, transparent 31px, rgba(255,255,255,.02) 32px);
+        }
+        #frame {
+            width: 100%; height: 100%; border: none;
+            background: linear-gradient(180deg, rgba(18,24,30,.55), rgba(10,13,16,.55));
+            box-shadow: inset 0 0 120px rgba(34,211,238,.06);
+            position: relative; z-index: 10; border-radius: 0;
+            display: flex; flex-direction: column;
+        }
+        #header {
+            background: linear-gradient(90deg, rgba(34,211,238,.16), rgba(57,255,139,.10));
+            border-bottom: 1px solid var(--line);
+            color: var(--text); padding: 12px 22px; font-weight: 700; text-align: center;
+            letter-spacing: .16em; text-transform: uppercase; font-size: 1.05em;
+            display: flex; justify-content: space-between; align-items: center;
+            flex-shrink: 0; text-shadow: 0 0 14px rgba(34,211,238,.5);
+        }
+        #header > span:last-child { font-family: var(--font-mono); font-size: .55em; letter-spacing: .1em; color: var(--green); text-shadow: none; font-weight: 500; }
+
+        /* MENU VIEW */
+        #menu-view {
+            padding: 24px; display: flex; flex-direction: column; gap: 18px; flex: 1; overflow-y: auto;
+            background:
+              radial-gradient(circle at 50% -12%, rgba(34,211,238,.06), transparent 60%),
+              repeating-linear-gradient(0deg, transparent, transparent 23px, rgba(255,255,255,.018) 24px),
+              repeating-linear-gradient(90deg, transparent, transparent 23px, rgba(255,255,255,.018) 24px);
+        }
+        .menu-section { border: 1px solid var(--line); padding: 22px; border-radius: 10px; background: rgba(255,255,255,.02); box-shadow: 0 0 30px rgba(0,0,0,.3); }
+        .menu-section h2 { color: var(--green); margin: 0 0 16px; letter-spacing: .12em; text-transform: uppercase; font-size: 1em; font-weight: 700; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+        .grid-options { display: grid; grid-template-columns: 1fr; gap: 8px; }
+        .option-label { display: flex; align-items: center; gap: 11px; cursor: pointer; color: #b8cdd6; transition: .18s; padding: 11px 13px; border: 1px solid var(--line); border-radius: 7px; background: rgba(255,255,255,.02); font-size: .95em; }
+        .option-label:hover { color: var(--text); border-color: var(--blue); background: rgba(34,211,238,.08); box-shadow: 0 0 14px rgba(34,211,238,.12); }
+        .option-label input[type="checkbox"], .option-label input[type="radio"] { accent-color: var(--blue); width: 17px; height: 17px; flex-shrink: 0; }
+        #start-btn {
+            background: linear-gradient(90deg, var(--blue), var(--green)); color: #06222b; border: none; padding: 18px; font-size: 1.25em;
+            font-weight: 700; text-transform: uppercase; cursor: pointer; transition: .25s; font-family: var(--font-ui);
+            box-shadow: 0 0 26px rgba(57,255,139,.3); letter-spacing: .16em; border-radius: 8px;
+        }
+        #start-btn:hover { box-shadow: 0 0 42px rgba(57,255,139,.55); transform: translateY(-1px); }
+
+        /* GAME VIEW */
+        #game-view { display: none; flex: 1; flex-direction: column; }
+        #game-container { flex: 1; padding: 20px; display: flex; justify-content: center; align-items: center; position: relative; }
+        #game-stats-bar {
+            padding: 8px 20px; display: flex; justify-content: space-between;
+            background: rgba(8,11,14,.6); border-bottom: 1px solid var(--line);
+            font-weight: 600; color: var(--green); font-size: .85em; letter-spacing: .12em; font-family: var(--font-mono);
+        }
+        #internal-nav { padding: 12px; display: flex; justify-content: center; gap: 16px; background: rgba(8,11,14,.6); border-top: 1px solid var(--line); }
+        .nav-control {
+            background: linear-gradient(90deg, var(--blue), var(--teal)); color: #06222b; border: none; padding: 11px 28px;
+            font-weight: 700; cursor: pointer; text-transform: uppercase; box-shadow: 0 0 18px rgba(34,211,238,.28);
+            border-radius: 7px; font-size: .85em; transition: .25s; letter-spacing: .1em; font-family: var(--font-ui);
+        }
+        .nav-control:hover:not(:disabled) { box-shadow: 0 0 28px rgba(34,211,238,.5); }
+        .nav-control:disabled { background: #182028; color: #4a5a63; box-shadow: none; cursor: not-allowed; }
+        #end-session-btn { background: transparent; color: var(--red); border: 1px solid var(--red); box-shadow: none; }
+        #end-session-btn:hover { background: rgba(255,59,92,.12); box-shadow: 0 0 18px rgba(255,59,92,.25); }
+
+        /* SESSION TERMINATION OVERLAY */
+        #session-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(8,11,14,.97); z-index: 100000;
+            display: none; flex-direction: column; align-items: center; justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+        .stats-card {
+            background: linear-gradient(180deg, rgba(18,24,30,.92), rgba(10,13,16,.92)); border: 1px solid var(--blue); padding: 50px;
+            text-align: center; box-shadow: 0 0 80px rgba(34,211,238,.25); border-radius: 14px;
+            max-width: 650px; width: 95%;
+        }
+        .game-placeholder { color: var(--blue); font-size: 2em; opacity: .5; font-family: var(--font-mono); letter-spacing: .1em; }
+    </style>
+
+    <style id="canvas-resizer">
+    /* Fill the whole browser tab (new-tab / GitHub Pages launch) */
+    html, body {
+        margin: 0; padding: 0; height: 100%; width: 100%;
+        overflow: hidden; display: flex; flex-direction: column;
+    }
+    #frame {
+        flex: 1 1 auto; width: 100%; height: auto;
+        max-width: none; border: none; border-radius: 0;
+        display: flex; flex-direction: column; overflow: hidden; min-height: 0;
+    }
+
+    /* Compact chrome so the game gets the vertical space */
+    #header         { padding: 6px 16px; font-size: 0.82em; letter-spacing: .14em; flex-shrink: 0; }
+    #game-stats-bar { padding: 5px 16px; font-size: 0.78em; flex-shrink: 0; }
+    #internal-nav   { padding: 8px; gap: 12px; flex-shrink: 0; }
+    .nav-control    { padding: 7px 22px; font-size: 0.8em; }
+
+    /* Views fill whatever is left */
+    #menu-view      { flex: 1; overflow-y: auto; padding: 18px; min-height: 0; }
+    #game-view      { flex: 1; display: none; flex-direction: column; overflow: hidden; min-height: 0; }
+    #game-container { flex: 1; position: relative; overflow: hidden; padding: 6px; min-height: 0; }
+
+    /* Hide the developer debug bar for students */
+    #debug-log { display: none !important; }
+
+    /* ============================================================
+       MAX VERTICAL SPACE FOR FALLING-ELEMENT GAMES
+       Float each game's header/HUD out of the vertical flow into the
+       top corners so the play area gets the container's full height.
+       ============================================================ */
+
+    /* --- Packet Inspector --- */
+    #frame .pi-wrapper { position: relative !important; }
+    #frame .pi-header {
+        position: absolute !important; top: 8px !important; left: 14px !important; right: 14px !important;
+        z-index: 30 !important; margin: 0 !important; padding: 0 !important; border: none !important;
+        pointer-events: none !important; background: transparent !important;
+    }
+    #frame .pi-title    { font-size: 0.9em !important; text-shadow: 0 0 10px rgba(34,211,238,.6); }
+    #frame #pi-progress { font-family: var(--font-mono); font-size: 0.8em; color: var(--dim); }
+    #frame .pi-def-text { font-size: 1.05em !important; }
+
+    /* --- Firewall Breach --- */
+    #frame .fb-wrapper { position: relative !important; }
+    #frame .fb-header {
+        position: absolute !important; top: 8px !important; left: 14px !important; right: 14px !important;
+        z-index: 30 !important; padding: 0 !important; border: none !important;
+        pointer-events: none !important; background: transparent !important;
+    }
+    #frame .fb-title        { font-size: 0.9em !important; text-shadow: 0 0 10px rgba(34,211,238,.6); }
+    #frame .fb-firewall     { min-height: 150px !important; }
+    #frame .fb-bucket-def   { font-size: 1.0em !important; }
+    #frame .fb-falling-term { font-size: 1.0em !important; padding: 9px 15px !important; }
+
+    /* --- Core Meltdown --- */
+    #frame .cm-wrapper { position: relative !important; }
+    #frame .cm-header {
+        position: absolute !important; top: 8px !important; left: 14px !important; right: 14px !important;
+        z-index: 30 !important; padding: 0 !important; border: none !important;
+        pointer-events: none !important; background: transparent !important;
+    }
+    #frame .cm-title    { font-size: 1.0em !important; }
+    #frame .cm-def-card { font-size: 1.1em !important; min-height: 54px !important; padding: 8px !important; }
+    #frame .cm-term-btn { font-size: 1.0em !important; padding: 8px !important; }
+    #frame .cm-main     { gap: 10px !important; padding: 10px !important; padding-top: 40px !important; }
+</style>
+
+</head>
+<body>
+
+<div id="session-overlay">
+    <div class="stats-card">
+        <h1 style="color:var(--blue); letter-spacing: 5px; margin-bottom: 30px;">SESSION COMPLETE</h1>
+        <p style="font-size: 1.8em;">Engagements Played: <span id="final-engagements" style="color:var(--pink)">0</span></p>
+        <p style="font-size: 1.8em;">Total Queries: <span id="final-total" style="color:var(--pink)">0</span></p>
+        <p style="font-size: 1.8em;">Success Identifications: <span id="final-correct" style="color:var(--green)">0</span></p>
+        <p style="font-size: 3.5em; border-top: 3px solid var(--purple); margin-top: 30px; padding-top: 30px;">FINAL SYNC: <span id="final-percent" style="color:var(--blue)">0</span>%</p>
+        <button class="nav-control" style="margin-top: 40px; color:black; background:var(--green); box-shadow: 0 0 20px var(--green);" onclick="location.reload()">Return to Main Menu</button>
+    </div>
+</div>
+
+<div id="frame">
+    <div id="header">
+        <span>Security+ · Flashcard Engagements</span>
+        <span style="font-size:0.6em; color:var(--pink);">◉ Heuristic Engine</span>
+    </div>
+    
+    <div id="menu-view">
+        <div class="menu-section">
+            <h2>1. Select Term Pool</h2>
+            <div style="margin-bottom: 15px;">
+                <label class="option-label" style="display:inline-flex; border-color:var(--green); background:rgba(57,255,139,0.1); box-shadow:0 0 14px rgba(57,255,139,0.15);"><input type="checkbox" id="mod-all" onchange="toggleAllModules(this)"> [MASTER DECK] All Modules (359 Terms)</label>
+            </div>
+            <div class="grid-options">
+                <label class="option-label"><input type="checkbox" class="mod-checkbox" value="1"> Unit 1</label>
+                <label class="option-label"><input type="checkbox" class="mod-checkbox" value="2"> Unit 2</label>
+                <label class="option-label"><input type="checkbox" class="mod-checkbox" value="3"> Unit 3</label>
+                <label class="option-label"><input type="checkbox" class="mod-checkbox" value="4"> Unit 4</label>
+                <label class="option-label"><input type="checkbox" class="mod-checkbox" value="5"> Unit 5</label>
+                <label class="option-label"><input type="checkbox" class="mod-checkbox" value="6"> Unit 6</label>
+                <label class="option-label"><input type="checkbox" class="mod-checkbox" value="7"> Unit 7</label>
+                <label class="option-label"><input type="checkbox" class="mod-checkbox" value="8"> Unit 8</label>
+                <label class="option-label"><input type="checkbox" class="mod-checkbox" value="9"> Unit 9</label>
+                <label class="option-label"><input type="checkbox" class="mod-checkbox" value="10"> Unit 10</label>
+                <label class="option-label"><input type="checkbox" class="mod-checkbox" value="11"> Unit 11</label>
+                <label class="option-label"><input type="checkbox" class="mod-checkbox" value="12"> Unit 12</label>
+                <label class="option-label"><input type="checkbox" class="mod-checkbox" value="13"> Unit 13</label>
+                <label class="option-label"><input type="checkbox" class="mod-checkbox" value="14"> Unit 14</label>
+                <label class="option-label"><input type="checkbox" class="mod-checkbox" value="15"> Unit 15</label>
+                <label class="option-label"><input type="checkbox" class="mod-checkbox" value="16"> Unit 16</label>
+            </div>
+        </div>
+
+        <div class="menu-section">
+            <h2>2. Select Engagement Protocol</h2>
+            <div class="grid-options">
+                <label class="option-label"><input type="radio" name="game-type" value="decryptor" checked> <b>EASY:</b> The Decryptor (Speed Matching)</label>
+                <label class="option-label"><input type="radio" name="game-type" value="terminal-ping"> <b>EASY:</b> Terminal Ping (Swipe / Binary Choice)</label>
+                <label class="option-label"><input type="radio" name="game-type" value="packet-inspector"> <b>MEDIUM:</b> Packet Inspector (Shooter)</label>
+                <label class="option-label"><input type="radio" name="game-type" value="firewall-breach"> <b>HARD:</b> Firewall Breach (Tower Defense)</label>
+                <label class="option-label"><input type="radio" name="game-type" value="core-meltdown"> <b>ELITE:</b> Core Meltdown (Reaction Matrix)</label>
+            </div>
+        </div>
+
+        <button id="start-btn" onclick="window.startSession()">Initialize Engagement</button>
+    </div>
+
+    <div id="game-view">
+        <div id="game-stats-bar">
+            <span id="session-acc">ACCURACY: 0%</span>
+            <span id="engagement-counter">ENGAGEMENT: 0</span>
+        </div>
+        <div id="game-container">
+            <!-- Game Canvas / UI will render here -->
+            <div class="game-placeholder">INITIALIZING PROTOCOL...</div>
+        </div>
+        <div id="internal-nav">
+            <button id="next-eng-btn" class="nav-control" onclick="nextEngagement()" disabled>Next Engagement</button>
+            <button id="end-session-btn" class="nav-control" onclick="endSession()">End Session</button>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+<div id="debug-log" style="font-size: 0.7em; color: #555; padding: 5px; background: #000; font-family: var(--font-mono); height: 20px; flex-shrink:0; border-top: 1px solid #222;">SYS_READY</div>
+
+<script>
+function logDebug(msg) {
+    console.log('[LMS_LOG]: ' + msg);
+    const el = document.getElementById('debug-log');
+    if(el) el.innerText = 'STATUS: ' + msg;
+}
+
+window.masterDatabase = [
+    {
+        "id": "1",
+        "term": "access control list (ACL)",
+        "definition": "The collection of access control entries (ACEs) that determines which subjects (user accounts, host IP addresses, and so on) are allowed or denied access to the object and the privileges given (read-only, read/write, and so on).",
+        "module": 1,
+        "lesson": "Unit 1"
+    },
+    {
+        "id": "2",
+        "term": "accounting",
+        "definition": "Tracking authorized usage of a resource or use of rights by a subject and alerting when unauthorized use is detected or attempted.",
+        "module": 1,
+        "lesson": "Unit 1"
+    },
+    {
+        "id": "3",
+        "term": "active security control",
+        "definition": "Detective and preventive security controls that use an agent or network configuration to monitor hosts. This allows for more accurate credentialed scanning, but consumes some host resources and is detectable by threat actors.",
+        "module": 1,
+        "lesson": "Unit 1"
+    },
+    {
+        "id": "4",
+        "term": "antivirus",
+        "definition": "Inspecting traffic to locate and block viruses.",
+        "module": 1,
+        "lesson": "Unit 1"
+    },
+    {
+        "id": "5",
+        "term": "authentication",
+        "definition": "A method of validating a particular entity\u2019s or individual\u2019s unique credentials.",
+        "module": 1,
+        "lesson": "Unit 1"
+    },
+    {
+        "id": "6",
+        "term": "authorization",
+        "definition": "The process of determining what rights and privileges a particular entity has.",
+        "module": 1,
+        "lesson": "Unit 1"
+    },
+    {
+        "id": "7",
+        "term": "availability",
+        "definition": "The fundamental security goal of ensuring that computer systems operate continuously and that authorized persons can access data that they need.",
+        "module": 1,
+        "lesson": "Unit 1"
+    },
+    {
+        "id": "8",
+        "term": "chief information officer (CIO)",
+        "definition": "Company officer with the primary responsibility for management of information technology assets and procedures.",
+        "module": 1,
+        "lesson": "Unit 1"
+    },
+    {
+        "id": "9",
+        "term": "chief security officer (CSO)",
+        "definition": "Typically the job title of the person with overall responsibility for information assurance and systems security. This may also be referred to as chief information security officer (CISO).",
+        "module": 1,
+        "lesson": "Unit 1"
+    },
+    {
+        "id": "10",
+        "term": "chief technology officer (CTO)",
+        "definition": "Company officer with the primary role of making effective use of new and emerging computing platforms and innovations.",
+        "module": 1,
+        "lesson": "Unit 1"
+    },
+    {
+        "id": "11",
+        "term": "CIA triad",
+        "definition": "Three principles of security control and management. Also known as the information security triad. Also referred to in reverse order as the AIC triad.",
+        "module": 1,
+        "lesson": "Unit 1"
+    },
+    {
+        "id": "12",
+        "term": "compensating control",
+        "definition": "A security measure that takes on risk mitigation when a primary control fails or cannot completely meet expectations.",
+        "module": 1,
+        "lesson": "Unit 1"
+    },
+    {
+        "id": "13",
+        "term": "confidentiality",
+        "definition": "The fundamental security goal of keeping information and communications private and protecting them from unauthorized access.",
+        "module": 1,
+        "lesson": "Unit 1"
+    },
+    {
+        "id": "14",
+        "term": "corrective control",
+        "definition": "A type of security control that acts after an incident to eliminate or minimize its impact.",
+        "module": 1,
+        "lesson": "Unit 1"
+    },
+    {
+        "id": "15",
+        "term": "deception and disruption",
+        "definition": "Cybersecurity resilience tools and techniques to increase the cost of attack planning for the threat actor.",
+        "module": 1,
+        "lesson": "Unit 1"
+    },
+    {
+        "id": "16",
+        "term": "defense in depth",
+        "definition": "Security strategy that positions the layers of diverse security control categories and functions as opposed to lying on perimeter controls.",
+        "module": 1,
+        "lesson": "Unit 1"
+    },
+    {
+        "id": "17",
+        "term": "detective control",
+        "definition": "A type of security control that acts during an incident to identify or record that it is happening.",
+        "module": 1,
+        "lesson": "Unit 1"
+    },
+    {
+        "id": "18",
+        "term": "security control",
+        "definition": "A technology or procedure put in place to mitigate vulnerabilities and risk and to ensure the confidentiality, integrity, and availability (CIA) of information.",
+        "module": 1,
+        "lesson": "Unit 1"
+    },
+    {
+        "id": "19",
+        "term": "selection of effective controls",
+        "definition": "The process of choosing the type and placement of security controls to ensure the goals of the CIA triad and compliance with any framework requirements.",
+        "module": 1,
+        "lesson": "Unit 1"
+    },
+    {
+        "id": "20",
+        "term": "advanced persistent threat (APT)",
+        "definition": "An attacker\u2019s ability to obtain, maintain, and diversify access to network systems using exploits and malware.",
+        "module": 2,
+        "lesson": "Unit 2"
+    },
+    {
+        "id": "21",
+        "term": "attack surface",
+        "definition": "The points at which a network or application receive external connections or inputs/outputs that are potential vectors to be exploited by a threat actor.",
+        "module": 2,
+        "lesson": "Unit 2"
+    },
+    {
+        "id": "22",
+        "term": "attack vector",
+        "definition": "A specific path by which a threat actor gains unauthorized access to a system.",
+        "module": 2,
+        "lesson": "Unit 2"
+    },
+    {
+        "id": "23",
+        "term": "authorized",
+        "definition": "A hacker engaged in authorized penetration testing or other security consultancy.",
+        "module": 2,
+        "lesson": "Unit 2"
+    },
+    {
+        "id": "24",
+        "term": "blackmail",
+        "definition": "Demanding payment to prevent the release of information.",
+        "module": 2,
+        "lesson": "Unit 2"
+    },
+    {
+        "id": "25",
+        "term": "business email compromise (BEC)",
+        "definition": "An impersonation attack in which the attacker gains control of an employee\u2019s account and uses it to convince other employees to perform fraudulent actions.",
+        "module": 2,
+        "lesson": "Unit 2"
+    },
+    {
+        "id": "26",
+        "term": "credential harvesting",
+        "definition": "Social engineering techniques for gathering valid credentials to use to gain unauthorized access.",
+        "module": 2,
+        "lesson": "Unit 2"
+    },
+    {
+        "id": "27",
+        "term": "dark web",
+        "definition": "Resources on the Internet that are distributed between anonymized nodes and protected from general access by multiple layers of encryption and routing.",
+        "module": 2,
+        "lesson": "Unit 2"
+    },
+    {
+        "id": "28",
+        "term": "data breach",
+        "definition": "When confidential or private data is read, copied, or changed without authorization. Data breach events may have notification and reporting requirements.",
+        "module": 2,
+        "lesson": "Unit 2"
+    },
+    {
+        "id": "29",
+        "term": "data exfiltration",
+        "definition": "The process by which an attacker takes data that is stored inside of a private network and moves it to an external network.",
+        "module": 2,
+        "lesson": "Unit 2"
+    },
+    {
+        "id": "30",
+        "term": "denial of service attack (DoS)",
+        "definition": "Any type of physical, application, or network attack that affects the availability of a managed resource.",
+        "module": 2,
+        "lesson": "Unit 2"
+    },
+    {
+        "id": "31",
+        "term": "resources/funding",
+        "definition": "The ability of threat actors to draw upon funding to acquire personnel, tools, and to develop novel attack types.",
+        "module": 2,
+        "lesson": "Unit 2"
+    },
+    {
+        "id": "32",
+        "term": "service disruption",
+        "definition": "A type of attack that compromises the availability of an asset or business process.",
+        "module": 2,
+        "lesson": "Unit 2"
+    },
+    {
+        "id": "33",
+        "term": "shadow IT",
+        "definition": "Computer hardware, software, or services used on a private network without authorization from the system owner.",
+        "module": 2,
+        "lesson": "Unit 2"
+    },
+    {
+        "id": "34",
+        "term": "SMiShing",
+        "definition": "A form of phishing that uses SMS text messages to trick a victim into revealing information.",
+        "module": 2,
+        "lesson": "Unit 2"
+    },
+    {
+        "id": "35",
+        "term": "social engineering",
+        "definition": "An activity where the goal is to use deception and trickery to convince unsuspecting users to provide sensitive data or to violate security guidelines.",
+        "module": 2,
+        "lesson": "Unit 2"
+    },
+    {
+        "id": "36",
+        "term": "supply chain",
+        "definition": "The end-to-end process of supplying, manufacturing, distributing, and finally releasing goods and services to a customer.",
+        "module": 2,
+        "lesson": "Unit 2"
+    },
+    {
+        "id": "37",
+        "term": "threat",
+        "definition": "A potential for an entity to exercise a vulnerability (that is, to breach security).",
+        "module": 2,
+        "lesson": "Unit 2"
+    },
+    {
+        "id": "38",
+        "term": "threat actor",
+        "definition": "A person or entity responsible for an event that has been identified as a security incident or as a risk.",
+        "module": 2,
+        "lesson": "Unit 2"
+    },
+    {
+        "id": "39",
+        "term": "typosquatting",
+        "definition": "An attack in which an attacker registers a domain name with a common misspelling of an existing domain, so that a user who misspells a URL they enter into a browser is taken to the attacker\u2019s website.",
+        "module": 2,
+        "lesson": "Unit 2"
+    },
+    {
+        "id": "40",
+        "term": "unintentional insider threat",
+        "definition": "A threat actor that causes a vulnerability or exposes an attack vector without malicious intent.",
+        "module": 2,
+        "lesson": "Unit 2"
+    },
+    {
+        "id": "41",
+        "term": "unsecure network",
+        "definition": "Configuration that exposes a large attack surface, such as through unnecessary open service ports, weak or no authentication, use of default credentials, or lack of secure communications/encryption.",
+        "module": 2,
+        "lesson": "Unit 2"
+    },
+    {
+        "id": "42",
+        "term": "vishing",
+        "definition": "Social engineering attack where the threat actor extracts information while speaking over the phone or leveraging IP-based voice messaging services (VoIP).",
+        "module": 2,
+        "lesson": "Unit 2"
+    },
+    {
+        "id": "43",
+        "term": "vulnerability",
+        "definition": "A weakness that could be triggered accidentally or exploited intentionally to cause a security breach.",
+        "module": 2,
+        "lesson": "Unit 2"
+    },
+    {
+        "id": "44",
+        "term": "watering hole attack",
+        "definition": "An attack in which an attacker targets specific groups or organizations, discovers which websites they frequent, and injects malicious code into those sites.",
+        "module": 2,
+        "lesson": "Unit 2"
+    },
+    {
+        "id": "45",
+        "term": "AES Galois Counter Mode Protocol (GCMP)",
+        "definition": "A high performance mode of operation for symmetric encryption. Provides a special characteristic called authenticated encryption with associated data, or AEAD.",
+        "module": 3,
+        "lesson": "Unit 3"
+    },
+    {
+        "id": "46",
+        "term": "algorithm",
+        "definition": "Operations that transform a plaintext into a ciphertext with cryptographic properties, also called a cipher. There are symmetric, asymmetric, and hash cipher types.",
+        "module": 3,
+        "lesson": "Unit 3"
+    },
+    {
+        "id": "47",
+        "term": "asymmetric algorithm",
+        "definition": "Cipher that uses public and private keys. The keys are mathematically linked, using either Rivel, Shamir, Adleman (RSA), or elliptic curve cryptography (ECC) alogrithms, but the private key is not derivable from the public one. An asymmetric key cannot reverse the operation it performs, so the public key cannot decrypt what it has encrypted, for example.",
+        "module": 3,
+        "lesson": "Unit 3"
+    },
+    {
+        "id": "48",
+        "term": "birthday attack",
+        "definition": "A type of password attack that exploits weaknesses in the mathematical algorithms used to encrypt passwords, in order to take advantage of the probability of different password inputs producing the same encrypted output.",
+        "module": 3,
+        "lesson": "Unit 3"
+    },
+    {
+        "id": "49",
+        "term": "blockchain",
+        "definition": "A concept in which an expanding list of transactional records listed in a public ledger is secured using cryptography.",
+        "module": 3,
+        "lesson": "Unit 3"
+    },
+    {
+        "id": "50",
+        "term": "certificate chaining",
+        "definition": "A method of validating a certificate by tracing each CA that signs the certificate, up through the hierarchy to the root CA. Also referred to as chain of trust.",
+        "module": 3,
+        "lesson": "Unit 3"
+    },
+    {
+        "id": "51",
+        "term": "certificate revocation list (CRL)",
+        "definition": "A list of certificates that were revoked before their expiration date.",
+        "module": 3,
+        "lesson": "Unit 3"
+    },
+    {
+        "id": "52",
+        "term": "certificate signing request (CSR)",
+        "definition": "A Base64 ASCII file that a subject sends to a CA to get a certificate.",
+        "module": 3,
+        "lesson": "Unit 3"
+    },
+    {
+        "id": "53",
+        "term": "cipher suite",
+        "definition": "Lists of cryptographic algorithms that a server and client can use to negotiate a secure connection.",
+        "module": 3,
+        "lesson": "Unit 3"
+    },
+    {
+        "id": "54",
+        "term": "ciphertext",
+        "definition": "Data that has been enciphered and cannot be read without the cipher key.",
+        "module": 3,
+        "lesson": "Unit 3"
+    },
+    {
+        "id": "55",
+        "term": "code signing",
+        "definition": "The method of using a digital signature to ensure the source and integrity of programming code.",
+        "module": 3,
+        "lesson": "Unit 3"
+    },
+    {
+        "id": "56",
+        "term": "collision",
+        "definition": "In cryptography, the act of two different plaintext inputs producing the same exact ciphertext output.",
+        "module": 3,
+        "lesson": "Unit 3"
+    },
+    {
+        "id": "57",
+        "term": "common name (CN)",
+        "definition": "An X500 attribute expressing a host or username; also used as the subject identifier for a digital certificate.",
+        "module": 3,
+        "lesson": "Unit 3"
+    },
+    {
+        "id": "58",
+        "term": "cryptanalysis",
+        "definition": "The science, art, and practice of breaking codes and ciphers.",
+        "module": 3,
+        "lesson": "Unit 3"
+    },
+    {
+        "id": "59",
+        "term": "cryptographic primitive",
+        "definition": "A single hash function, symmetric cipher, or asymmetric cipher.",
+        "module": 3,
+        "lesson": "Unit 3"
+    },
+    {
+        "id": "60",
+        "term": "cryptography",
+        "definition": "The science and practice of altering data to make it unintelligible to unauthorized parties.",
+        "module": 3,
+        "lesson": "Unit 3"
+    },
+    {
+        "id": "61",
+        "term": "data at rest",
+        "definition": "Information that is primarily stored on specific media, rather than moving from one medium to another.",
+        "module": 3,
+        "lesson": "Unit 3"
+    },
+    {
+        "id": "62",
+        "term": "data in transit",
+        "definition": "Information that is being transmitted between two hosts, such as over a private network or the Internet.",
+        "module": 3,
+        "lesson": "Unit 3"
+    },
+    {
+        "id": "63",
+        "term": "data in use",
+        "definition": "Information that is present in the volatile memory of a host, such as system memory or cache.",
+        "module": 3,
+        "lesson": "Unit 3"
+    },
+    {
+        "id": "64",
+        "term": "data masking",
+        "definition": "A de-identification method where generic or placeholder labels are substituted for real data while preserving the structure or format of the original data.",
+        "module": 3,
+        "lesson": "Unit 3"
+    },
+    {
+        "id": "65",
+        "term": "database encryption",
+        "definition": "Applying encryption at the table, field, or record level via a database management system rather than via the file system.",
+        "module": 3,
+        "lesson": "Unit 3"
+    },
+    {
+        "id": "66",
+        "term": "root certificate authority",
+        "definition": "In PKI, a CA that issues certificates to intermediate CAs in a hierarchical structure.",
+        "module": 3,
+        "lesson": "Unit 3"
+    },
+    {
+        "id": "67",
+        "term": "salt",
+        "definition": "A security countermeasure that mitigates the impact of precomputed hash table attacks by adding a random value to (\u201csalting\u201d) each plaintext input.",
+        "module": 3,
+        "lesson": "Unit 3"
+    },
+    {
+        "id": "68",
+        "term": "secure enclave",
+        "definition": "CPU extensions that protect data stored in system memory so that an untrusted process cannot read it.",
+        "module": 3,
+        "lesson": "Unit 3"
+    },
+    {
+        "id": "69",
+        "term": "secure hash algorithm (SHA)",
+        "definition": "A cryptographic hashing algorithm created to address possible weaknesses in MDA. The current version is SHA-2.",
+        "module": 3,
+        "lesson": "Unit 3"
+    },
+    {
+        "id": "70",
+        "term": "self-encrypting drive (SED)",
+        "definition": "A disk drive where the controller can automatically encrypt data that is written to it.",
+        "module": 3,
+        "lesson": "Unit 3"
+    },
+    {
+        "id": "71",
+        "term": "self-signed certificate",
+        "definition": "A digital certificate that has been signed by the entity that issued it, rather than by a CA.",
+        "module": 3,
+        "lesson": "Unit 3"
+    },
+    {
+        "id": "72",
+        "term": "steganography",
+        "definition": "A technique for obscuring the presence of a message, often by embedding information within a file or other entity.",
+        "module": 3,
+        "lesson": "Unit 3"
+    },
+    {
+        "id": "73",
+        "term": "subject alternative name (SAN)",
+        "definition": "A field in a digital certificate allowing a host to be identified by multiple host names/subdomains.",
+        "module": 3,
+        "lesson": "Unit 3"
+    },
+    {
+        "id": "74",
+        "term": "third party CA",
+        "definition": "In PKI, a public CA that issues certificates for multiple domains and is widely trusted as a root trust by operating systems and browsers.",
+        "module": 3,
+        "lesson": "Unit 3"
+    },
+    {
+        "id": "75",
+        "term": "tokenization",
+        "definition": "A de-identification method where a unique token is substituted for real data.",
+        "module": 3,
+        "lesson": "Unit 3"
+    },
+    {
+        "id": "76",
+        "term": "Transport Layer Security (TLS)",
+        "definition": "Security protocol that uses certificates for authentication and encryption to protect web communications and other application protocols.",
+        "module": 3,
+        "lesson": "Unit 3"
+    },
+    {
+        "id": "77",
+        "term": "transport/communication encryption",
+        "definition": "Encryption scheme applied to data-in-motion, such as WPA, IPsec, or TLS.",
+        "module": 3,
+        "lesson": "Unit 3"
+    },
+    {
+        "id": "78",
+        "term": "wildcard domain",
+        "definition": "In PKI, a digital certificate that will match multiple subdomains of a parent domain.",
+        "module": 3,
+        "lesson": "Unit 3"
+    },
+    {
+        "id": "79",
+        "term": "account lockout",
+        "definition": "Policy that prevents access to an account under certain conditions, such as an excessive number of failed authentication attempts.",
+        "module": 4,
+        "lesson": "Unit 4"
+    },
+    {
+        "id": "80",
+        "term": "account policies",
+        "definition": "A set of rules governing user security information, such as password expiration and uniqueness, which can be set globally.",
+        "module": 4,
+        "lesson": "Unit 4"
+    },
+    {
+        "id": "81",
+        "term": "attestation",
+        "definition": "Capability of an authenticator or other cryptographic module to prove that it is a root of trust and can provide reliable reporting to prove that a device or computer is a trustworthy platform.",
+        "module": 4,
+        "lesson": "Unit 4"
+    },
+    {
+        "id": "82",
+        "term": "attribute-based access control",
+        "definition": "An access control technique that evaluates a set of attributes that each subject possesses to determine if access should be granted.",
+        "module": 4,
+        "lesson": "Unit 4"
+    },
+    {
+        "id": "83",
+        "term": "authentication, authorization, and accounting (AAA)",
+        "definition": "A security concept where a centralized platform verifies subject identification, ensures the subject is assigned relevant permissions, and then logs these actions to create an audit trail.",
+        "module": 4,
+        "lesson": "Unit 4"
+    },
+    {
+        "id": "84",
+        "term": "authenticator",
+        "definition": "A PNAC switch or router that activates EAPoL and passes a supplicant\u2019s authentication data to an authenticating server, such as a RADIUS server.",
+        "module": 4,
+        "lesson": "Unit 4"
+    },
+    {
+        "id": "85",
+        "term": "biometric authentication",
+        "definition": "An authentication mechanism that allows a user to perform a biometric scan to operate an entry or access system. Physical characteristics stored as a digital data template can be used to authenticate a user. Typical features used include facial pattern, iris, retina, fingerprint pattern, and signature recognition.",
+        "module": 4,
+        "lesson": "Unit 4"
+    },
+    {
+        "id": "86",
+        "term": "brute force attack",
+        "definition": "A type of password attack where an attacker uses an application to exhaustively try every possible alphanumeric combination to crack encrypted passwords.",
+        "module": 4,
+        "lesson": "Unit 4"
+    },
+    {
+        "id": "87",
+        "term": "concurrent session usage",
+        "definition": "A potential indicator of malicious activity where an account has started multiple sessions on one or more hosts.",
+        "module": 4,
+        "lesson": "Unit 4"
+    },
+    {
+        "id": "88",
+        "term": "credential replay",
+        "definition": "An attack that uses a captured authentication token to start an unauthorized session without having to discover the plaintext password for an account.",
+        "module": 4,
+        "lesson": "Unit 4"
+    },
+    {
+        "id": "89",
+        "term": "crossover error rate",
+        "definition": "A biometric evaluation factor expressing the point at which FAR and FRR meet, with a low value indicating better performance.",
+        "module": 4,
+        "lesson": "Unit 4"
+    },
+    {
+        "id": "90",
+        "term": "deprovisioning",
+        "definition": "The process of removing an account, host, or application from the production environment. This requires revoking any privileged access that had been assigned to the object.",
+        "module": 4,
+        "lesson": "Unit 4"
+    },
+    {
+        "id": "91",
+        "term": "representational state transfer (REST)",
+        "definition": "A standardized, stateless architectural style used by web applications for communication and integration.",
+        "module": 4,
+        "lesson": "Unit 4"
+    },
+    {
+        "id": "92",
+        "term": "role-based access control (RBAC)",
+        "definition": "An access control model where resources are protected by ACLs that are managed by administrators and that provide user permissions based on job functions.",
+        "module": 4,
+        "lesson": "Unit 4"
+    },
+    {
+        "id": "93",
+        "term": "rule-based access control",
+        "definition": "A nondiscretionary access control technique that is based on a set of operational rules or restrictions to enforce a least privileges permissions policy.",
+        "module": 4,
+        "lesson": "Unit 4"
+    },
+    {
+        "id": "94",
+        "term": "security assertion markup language (SAML)",
+        "definition": "An XML-based data format used to exchange authentication information between a client and a service.",
+        "module": 4,
+        "lesson": "Unit 4"
+    },
+    {
+        "id": "95",
+        "term": "security identifier (SID)",
+        "definition": "The value assigned to an account by Windows and that is used by the operating system to identify that account.",
+        "module": 4,
+        "lesson": "Unit 4"
+    },
+    {
+        "id": "96",
+        "term": "security key",
+        "definition": "Portable HSM with a computer interface, such as USB or NFC, used for multifactor authentication.",
+        "module": 4,
+        "lesson": "Unit 4"
+    },
+    {
+        "id": "97",
+        "term": "single sign-on (SSO)",
+        "definition": "Authentication technology that enables a user to authenticate once and receive authorizations for multiple services.",
+        "module": 4,
+        "lesson": "Unit 4"
+    },
+    {
+        "id": "98",
+        "term": "smart card",
+        "definition": "A security device similar to a credit card that can store authentication information, such as a user\u2019s private key, on an embedded cryptoprocessor.",
+        "module": 4,
+        "lesson": "Unit 4"
+    },
+    {
+        "id": "99",
+        "term": "soft authentication token",
+        "definition": "OTP sent to a registered number or email account or generated by an authenticator app as a means of two-step verification when authenticating account access.",
+        "module": 4,
+        "lesson": "Unit 4"
+    },
+    {
+        "id": "100",
+        "term": "supplicant",
+        "definition": "In EAP architecture, the device requesting access to the network.",
+        "module": 4,
+        "lesson": "Unit 4"
+    },
+    {
+        "id": "101",
+        "term": "ticket granting ticket (TGT)",
+        "definition": "In Kerberos, a token issued to an authenticated account to allow access to authorized application servers.",
+        "module": 4,
+        "lesson": "Unit 4"
+    },
+    {
+        "id": "102",
+        "term": "time-of-day restrictions",
+        "definition": "Policies or configuration settings that limit a user\u2019s access to resources.",
+        "module": 4,
+        "lesson": "Unit 4"
+    },
+    {
+        "id": "103",
+        "term": "trusted platform module (TPM)",
+        "definition": "Specification for secure hardware-based storage of encryption keys, hashed passwords, and other user- and platform-identification information.",
+        "module": 4,
+        "lesson": "Unit 4"
+    },
+    {
+        "id": "104",
+        "term": "access point (AP)",
+        "definition": "A device that provides a connection between wireless devices and can connect to wired networks, implementing an infrastructure mode WLAN.",
+        "module": 5,
+        "lesson": "Unit 5"
+    },
+    {
+        "id": "105",
+        "term": "ad hoc network",
+        "definition": "A type of wireless network where connected devices communicate directly with each other instead of over an established medium.",
+        "module": 5,
+        "lesson": "Unit 5"
+    },
+    {
+        "id": "106",
+        "term": "address resolution protocol (ARP)",
+        "definition": "Broadcast mechanism by which the hardware MAC address of an interface is matched to an IP address on a local network segment.",
+        "module": 5,
+        "lesson": "Unit 5"
+    },
+    {
+        "id": "107",
+        "term": "appliance firewall",
+        "definition": "A standalone hardware device that performs only the function of a firewall, which is embedded into the appliance\u2019s firmware.",
+        "module": 5,
+        "lesson": "Unit 5"
+    },
+    {
+        "id": "108",
+        "term": "authentication header",
+        "definition": "IPSec protocol that provides authentication for the origin of transmitted data as well as integrity and protection against replay attacks.",
+        "module": 5,
+        "lesson": "Unit 5"
+    },
+    {
+        "id": "109",
+        "term": "caching engine",
+        "definition": "A feature of many proxy servers that enables the servers to retain a copy of frequently requested web pages.",
+        "module": 5,
+        "lesson": "Unit 5"
+    },
+    {
+        "id": "110",
+        "term": "cellular",
+        "definition": "Standards for implementing data access over cellular networks are implemented as successive generations. For 2G (up to about 48 Kb/s) and 3G (up to about 42 Mb/s), there are competing GSM and CDMA provider networks. Standards for 4G (up to about 90 Mb/s) and 5G (up to about 300 Mb/s) are developed under converged LTE standards.",
+        "module": 5,
+        "lesson": "Unit 5"
+    },
+    {
+        "id": "111",
+        "term": "centralized computing architecture",
+        "definition": "A model where all data processing and storage is performed in a single location.",
+        "module": 5,
+        "lesson": "Unit 5"
+    },
+    {
+        "id": "112",
+        "term": "decentralized computing architecture",
+        "definition": "A model in which data processing and storage are distributed across multiple locations or devices.",
+        "module": 5,
+        "lesson": "Unit 5"
+    },
+    {
+        "id": "113",
+        "term": "device placement",
+        "definition": "Considerations for positioning security controls to protect network zones and individual hosts to implement a defense in depth strategy and to meet overall security goals.",
+        "module": 5,
+        "lesson": "Unit 5"
+    },
+    {
+        "id": "114",
+        "term": "reverse proxy",
+        "definition": "A type of proxy server that protects servers from direct contact with client requests.",
+        "module": 5,
+        "lesson": "Unit 5"
+    },
+    {
+        "id": "115",
+        "term": "router firewall",
+        "definition": "A hardware device that has the primary function of a router, but also has firewall functionality embedded into the router firmware.",
+        "module": 5,
+        "lesson": "Unit 5"
+    },
+    {
+        "id": "116",
+        "term": "screened subnet",
+        "definition": "A segment isolated from the rest of a private network by one or more firewalls that accepts connections from the Internet over designated ports.",
+        "module": 5,
+        "lesson": "Unit 5"
+    },
+    {
+        "id": "117",
+        "term": "Secure Shell (SSH)",
+        "definition": "Application protocol supporting secure tunneling and remote terminal emulation and file copy. SSH runs over TCP port 22.",
+        "module": 5,
+        "lesson": "Unit 5"
+    },
+    {
+        "id": "118",
+        "term": "security zone",
+        "definition": "An area of the network (or of a connected network) where the security configuration is the same for all hosts within it. In physical security, an area separated by barriers that control entry and exit points.",
+        "module": 5,
+        "lesson": "Unit 5"
+    },
+    {
+        "id": "119",
+        "term": "service set identifier (SSID)",
+        "definition": "A character string that identifies a particular wireless LAN (WLAN).",
+        "module": 5,
+        "lesson": "Unit 5"
+    },
+    {
+        "id": "120",
+        "term": "Simultaneous Authentication of Equals (SAE)",
+        "definition": "Personal authentication mechanism for Wi-Fi networks introduced with WPA3 to address vulnerabilities in the WPA-PSK method.",
+        "module": 5,
+        "lesson": "Unit 5"
+    },
+    {
+        "id": "121",
+        "term": "site survey",
+        "definition": "Documentation about a location for the purposes of building an ideal wireless infrastructure; it often contains optimum locations for wireless antenna and access point placement to provide the required coverage for clients and identify sources of interference.",
+        "module": 5,
+        "lesson": "Unit 5"
+    },
+    {
+        "id": "122",
+        "term": "state table",
+        "definition": "Information about sessions between hosts that is gathered by a stateful firewall.",
+        "module": 5,
+        "lesson": "Unit 5"
+    },
+    {
+        "id": "123",
+        "term": "stateful inspection",
+        "definition": "A technique used in firewalls to analyze packets down to the application layer rather than filtering packets only by header information, enabling the firewall to enforce tighter and more security.",
+        "module": 5,
+        "lesson": "Unit 5"
+    },
+    {
+        "id": "124",
+        "term": "Temporal Key Integrity Protocol (TKIP)",
+        "definition": "The mechanism used in the first version of WPA to improve the security of wireless encryption mechanisms, compared to the flawed WEP standard.",
+        "module": 5,
+        "lesson": "Unit 5"
+    },
+    {
+        "id": "125",
+        "term": "transparent proxy",
+        "definition": "A server that redirects requests and responses without the client being explicitly configured to use it. Also referred to as a forced or intercepting proxy.",
+        "module": 5,
+        "lesson": "Unit 5"
+    },
+    {
+        "id": "126",
+        "term": "Transport Layer Security virtual private network (TLS VPN)",
+        "definition": "Virtual private networking solution that uses digital certificates to identify, host, and establish secure tunnels for network traffic.",
+        "module": 5,
+        "lesson": "Unit 5"
+    },
+    {
+        "id": "127",
+        "term": "tunneling",
+        "definition": "The practice of encapsulating data from one protocol for safe transfer over another network such as the Internet.",
+        "module": 5,
+        "lesson": "Unit 5"
+    },
+    {
+        "id": "128",
+        "term": "unified threat management (UTM)",
+        "definition": "All-in-one security appliances and agents that combine the functions of a firewall, malware scanner, intrusion detection, vulnerability scanner, data-loss prevention, content filtering, and so on.",
+        "module": 5,
+        "lesson": "Unit 5"
+    },
+    {
+        "id": "129",
+        "term": "virtual local area network (VLAN)",
+        "definition": "A logical network segment comprising a broadcast domain established using a feature of managed switches to assign each port a VLAN ID. Even though hosts on two VLANs may be physically connected to the same switch, local traffic is isolated to each VLAN, so they must use a router to communicate.",
+        "module": 5,
+        "lesson": "Unit 5"
+    },
+    {
+        "id": "130",
+        "term": "virtual private network (VPN)",
+        "definition": "A secure tunnel created between two endpoints connected via an unsecure transport network (typically the Internet).",
+        "module": 5,
+        "lesson": "Unit 5"
+    },
+    {
+        "id": "131",
+        "term": "web filter",
+        "definition": "A software application or gateway that filters client requests for various types of Internet content (web, FTP, IM, and so on).",
+        "module": 5,
+        "lesson": "Unit 5"
+    },
+    {
+        "id": "132",
+        "term": "Wi-Fi Protected Access (WPA)",
+        "definition": "Standards for authenticating and encrypting access to Wi-Fi networks.",
+        "module": 5,
+        "lesson": "Unit 5"
+    },
+    {
+        "id": "133",
+        "term": "Wired Equivalent Privacy (WEP)",
+        "definition": "A legacy mechanism for encrypting data sent over a wireless connection.",
+        "module": 5,
+        "lesson": "Unit 5"
+    },
+    {
+        "id": "134",
+        "term": "anything as a service",
+        "definition": "The concept that most types of IT requirements can be deployed as a cloud service model.",
+        "module": 6,
+        "lesson": "Unit 6"
+    },
+    {
+        "id": "135",
+        "term": "application virtualization",
+        "definition": "A software delivery model where the code runs on a server and is streamed to a client.",
+        "module": 6,
+        "lesson": "Unit 6"
+    },
+    {
+        "id": "136",
+        "term": "cloning",
+        "definition": "The process of quickly duplicating a virtual machine\u2019s configuration when several identical machines are needed immediately.",
+        "module": 6,
+        "lesson": "Unit 6"
+    },
+    {
+        "id": "137",
+        "term": "cloud computing",
+        "definition": "Computing architecture where on-demand resources provisioned with the attributes of high availability, scalability, and elasticity are billed to customers on the basis of metered utilization.",
+        "module": 6,
+        "lesson": "Unit 6"
+    },
+    {
+        "id": "138",
+        "term": "cloud deployment model",
+        "definition": "Classifying the ownership and management of a cloud as public, private, community, or hybrid.",
+        "module": 6,
+        "lesson": "Unit 6"
+    },
+    {
+        "id": "139",
+        "term": "cloud service model",
+        "definition": "Classifying the provision of cloud services and the limit of the cloud service provider\u2019s responsibility as software, platform, infrastructure, and so on.",
+        "module": 6,
+        "lesson": "Unit 6"
+    },
+    {
+        "id": "140",
+        "term": "cloud service provider (CSP)",
+        "definition": "Organization providing infrastructure, application, and/or storage services via an \u201cas a service\u201d subscription-based, cloud-centric offering.",
+        "module": 6,
+        "lesson": "Unit 6"
+    },
+    {
+        "id": "141",
+        "term": "community cloud",
+        "definition": "A cloud that is deployed for shared use by cooperating tenants.",
+        "module": 6,
+        "lesson": "Unit 6"
+    },
+    {
+        "id": "142",
+        "term": "compute",
+        "definition": "Processing, memory, storage, and networking resources that allow a host or network appliance to handle a given workload.",
+        "module": 6,
+        "lesson": "Unit 6"
+    },
+    {
+        "id": "143",
+        "term": "containerization",
+        "definition": "An operating system virtualization deployment containing everything required to run a service, application, or microservice.",
+        "module": 6,
+        "lesson": "Unit 6"
+    },
+    {
+        "id": "144",
+        "term": "control plane",
+        "definition": "In zero trust architecture, functions that define policy and determine access decisions.",
+        "module": 6,
+        "lesson": "Unit 6"
+    },
+    {
+        "id": "145",
+        "term": "data historian",
+        "definition": "Software that aggregates and catalogs data from multiple sources within an industrial control system.",
+        "module": 6,
+        "lesson": "Unit 6"
+    },
+    {
+        "id": "146",
+        "term": "data plane",
+        "definition": "Functions that enforce policy decisions configured in the control plane and facilitate data transfers.",
+        "module": 6,
+        "lesson": "Unit 6"
+    },
+    {
+        "id": "147",
+        "term": "scalability",
+        "definition": "Property by which a computing environment is able to gracefully fulfill its ever-increasing resource needs.",
+        "module": 6,
+        "lesson": "Unit 6"
+    },
+    {
+        "id": "148",
+        "term": "Secure Access Service Edge (SASE)",
+        "definition": "A networking and security architecture that provides secure access to cloud applications and services while reducing complexity. It combines security services like firewalls, identity and access management, and secure web gateway with networking services such as SD-WAN.",
+        "module": 6,
+        "lesson": "Unit 6"
+    },
+    {
+        "id": "149",
+        "term": "serverless",
+        "definition": "A software architecture that runs functions within virtualized runtime containers in a cloud rather than on dedicated server instances.",
+        "module": 6,
+        "lesson": "Unit 6"
+    },
+    {
+        "id": "150",
+        "term": "serverless computing",
+        "definition": "Features and capabilities of a server without needing to perform server administration tasks. Serverless computing offloads infrastructure management to the cloud service provider\u2014for example, configuring file storage capability without the requirement of first building and deploying a file server.",
+        "module": 6,
+        "lesson": "Unit 6"
+    },
+    {
+        "id": "151",
+        "term": "software as a service (SaaS)",
+        "definition": "A cloud service model that provisions fully developed application services to users.",
+        "module": 6,
+        "lesson": "Unit 6"
+    },
+    {
+        "id": "152",
+        "term": "software defined WAN (SD-WAN)",
+        "definition": "Services that use software-defined mechanisms and routing policies to implement virtual tunnels and overlay networks over multiple types of transport network.",
+        "module": 6,
+        "lesson": "Unit 6"
+    },
+    {
+        "id": "153",
+        "term": "software-defined networking (SDN)",
+        "definition": "APIs and compatible hardware/virtual appliances allowing for programmable network appliances and systems.",
+        "module": 6,
+        "lesson": "Unit 6"
+    },
+    {
+        "id": "154",
+        "term": "supervisory control and data acquisition (SCADA)",
+        "definition": "A type of industrial control system that manages large-scale, multiple-site devices and equipment spread over geographically large areas from a host computer.",
+        "module": 6,
+        "lesson": "Unit 6"
+    },
+    {
+        "id": "155",
+        "term": "virtual private cloud (VPC)",
+        "definition": "A private network segment made available to a single cloud consumer on a public cloud.",
+        "module": 6,
+        "lesson": "Unit 6"
+    },
+    {
+        "id": "156",
+        "term": "virtualization",
+        "definition": "A computing environment where multiple independent operating systems can be installed to a single hardware platform and run simultaneously.",
+        "module": 6,
+        "lesson": "Unit 6"
+    },
+    {
+        "id": "157",
+        "term": "zero trust",
+        "definition": "The security design paradigm where any request (host-to-host or container-to-container) must be authenticated before being allowed.",
+        "module": 6,
+        "lesson": "Unit 6"
+    },
+    {
+        "id": "158",
+        "term": "access badge",
+        "definition": "An authentication mechanism that allows a user to present a smart card to operate an entry system.",
+        "module": 7,
+        "lesson": "Unit 7"
+    },
+    {
+        "id": "159",
+        "term": "access control vestibule",
+        "definition": "A secure entry system with two gateways, only one of which is open at any one time.",
+        "module": 7,
+        "lesson": "Unit 7"
+    },
+    {
+        "id": "160",
+        "term": "air-gapped",
+        "definition": "A type of network isolation that physically separates a host from other hosts or a network from all other networks.",
+        "module": 7,
+        "lesson": "Unit 7"
+    },
+    {
+        "id": "161",
+        "term": "asset",
+        "definition": "A thing of economic value. For accounting purposes, assets are classified in different ways, such as tangible and intangible or short term and long term. Asset management means identifying each asset and recording its location, attributes, and value in a database.",
+        "module": 7,
+        "lesson": "Unit 7"
+    },
+    {
+        "id": "162",
+        "term": "backup",
+        "definition": "A security copy of production data made to removable media, typically according to a regular schedule. Different backup types (full, incremental, or differential) balance media capacity, time required to backup, and time required to restore.",
+        "module": 7,
+        "lesson": "Unit 7"
+    },
+    {
+        "id": "163",
+        "term": "backup power generator",
+        "definition": "A standby power supply fueled by diesel or propane. In the event of a power outage, a UPS must provide transitionary power, as a backup generator cannot be cut in fast enough.",
+        "module": 7,
+        "lesson": "Unit 7"
+    },
+    {
+        "id": "164",
+        "term": "bollards",
+        "definition": "Sturdy vertical posts installed to control road traffic or designed to prevent ram-raiding and vehicle-ramming attacks.",
+        "module": 7,
+        "lesson": "Unit 7"
+    },
+    {
+        "id": "165",
+        "term": "cable lock",
+        "definition": "Devices can be physically secured against theft using cable ties and padlocks. Some systems also feature lockable faceplates, preventing access to the power switch and removable drives.",
+        "module": 7,
+        "lesson": "Unit 7"
+    },
+    {
+        "id": "166",
+        "term": "capacity planning",
+        "definition": "A practice which involves estimating the personnel, storage, computer hardware, software, and connection infrastructure resources required over some future period of time.",
+        "module": 7,
+        "lesson": "Unit 7"
+    },
+    {
+        "id": "167",
+        "term": "card cloning",
+        "definition": "Making a copy of a contactless access card.",
+        "module": 7,
+        "lesson": "Unit 7"
+    },
+    {
+        "id": "168",
+        "term": "clustering",
+        "definition": "A load balancing technique where a group of servers are configured as a unit and work together to provide network services.",
+        "module": 7,
+        "lesson": "Unit 7"
+    },
+    {
+        "id": "169",
+        "term": "cold site",
+        "definition": "A predetermined alternate location where a network can be rebuilt after a disaster.",
+        "module": 7,
+        "lesson": "Unit 7"
+    },
+    {
+        "id": "170",
+        "term": "resilience",
+        "definition": "The ability of a system or network to recover quickly from failure events with no or minimal manual intervention.",
+        "module": 7,
+        "lesson": "Unit 7"
+    },
+    {
+        "id": "171",
+        "term": "sensor (alarms)",
+        "definition": "A component in an alarm system that identifies unauthorized entry via infrared-, ultrasonic-, microwave-, or pressure-based detection of thermal changes or movement.",
+        "module": 7,
+        "lesson": "Unit 7"
+    },
+    {
+        "id": "172",
+        "term": "session affinity",
+        "definition": "A scheduling approach used by load balancers to route traffic to devices that have already established connections with the client in question.",
+        "module": 7,
+        "lesson": "Unit 7"
+    },
+    {
+        "id": "173",
+        "term": "single point of failure (SPoF)",
+        "definition": "A component or system that would cause a complete interruption of a service if it failed.",
+        "module": 7,
+        "lesson": "Unit 7"
+    },
+    {
+        "id": "174",
+        "term": "skimming",
+        "definition": "Making a duplicate of a contactless access card by copying its access token and programming a new card with the same data.",
+        "module": 7,
+        "lesson": "Unit 7"
+    },
+    {
+        "id": "175",
+        "term": "snapshot (backup)",
+        "definition": "Used to create the entire architectural instance/copy of an application, disk, or system. It is used in backup processes to restore the system or disk of a particular device at a specific time. A snapshot backup can also be referred to as image backup.",
+        "module": 7,
+        "lesson": "Unit 7"
+    },
+    {
+        "id": "176",
+        "term": "under-voltage event",
+        "definition": "When the power that is supplied by the electrical wall socket is insufficient to allow the computer to function correctly. Under-voltage events are long sags in power output that are often caused by overloaded or faulty grid distribution circuits or by a failure in the supply route from the electrical power station to a building.",
+        "module": 7,
+        "lesson": "Unit 7"
+    },
+    {
+        "id": "177",
+        "term": "uninterruptible power supply (UPS)",
+        "definition": "A battery-powered device that supplies AC power that an electronic device can use in the event of power failure.",
+        "module": 7,
+        "lesson": "Unit 7"
+    },
+    {
+        "id": "178",
+        "term": "video surveillance",
+        "definition": "Physical security control that uses cameras and recording devices to visually monitor the activity in a certain area.",
+        "module": 7,
+        "lesson": "Unit 7"
+    },
+    {
+        "id": "179",
+        "term": "warm site",
+        "definition": "An alternate processing location that is dormant or performs noncritical functions under normal conditions, but which can be rapidly converted to a key operations site if needed.",
+        "module": 7,
+        "lesson": "Unit 7"
+    },
+    {
+        "id": "180",
+        "term": "active reconnaissance",
+        "definition": "Penetration testing techniques that interact with target systems directly.",
+        "module": 8,
+        "lesson": "Unit 8"
+    },
+    {
+        "id": "181",
+        "term": "bug bounty",
+        "definition": "Reward scheme operated by software and web services vendors for reporting vulnerabilities.",
+        "module": 8,
+        "lesson": "Unit 8"
+    },
+    {
+        "id": "182",
+        "term": "chmod command",
+        "definition": "Linux command for managing file permissions.",
+        "module": 8,
+        "lesson": "Unit 8"
+    },
+    {
+        "id": "183",
+        "term": "closed/proprietary",
+        "definition": "Software code or security research that remains in the ownership of the developer and may only be used under permitted license conditions.",
+        "module": 8,
+        "lesson": "Unit 8"
+    },
+    {
+        "id": "184",
+        "term": "Common Vulnerabilities and Exposures (CVE)",
+        "definition": "A scheme for identifying vulnerabilities developed by MITRE and adopted by NIST.",
+        "module": 8,
+        "lesson": "Unit 8"
+    },
+    {
+        "id": "185",
+        "term": "Common Vulnerability Scoring System (CVSS)",
+        "definition": "A risk management approach to quantifying vulnerability data and then taking into account the degree of risk to different types of systems or information.",
+        "module": 8,
+        "lesson": "Unit 8"
+    },
+    {
+        "id": "186",
+        "term": "credentialed scan",
+        "definition": "A scan that uses credentials, such as usernames and passwords, to take a deep dive during the vulnerability scan, which will produce more information while auditing the network.",
+        "module": 8,
+        "lesson": "Unit 8"
+    },
+    {
+        "id": "187",
+        "term": "cyber threat intelligence (CTI)",
+        "definition": "The process of investigating, collecting, analyzing, and disseminating information about emerging threats and threat sources.",
+        "module": 8,
+        "lesson": "Unit 8"
+    },
+    {
+        "id": "188",
+        "term": "defensive penetration testing",
+        "definition": "The defensive team in a penetration test or incident response exercise.",
+        "module": 8,
+        "lesson": "Unit 8"
+    },
+    {
+        "id": "189",
+        "term": "reputational threat intelligence",
+        "definition": "Blocklists of known threat sources, such as malware signatures, IP address ranges, and DNS domains.",
+        "module": 8,
+        "lesson": "Unit 8"
+    },
+    {
+        "id": "190",
+        "term": "responsible disclosure program",
+        "definition": "A process that allows researchers and reviewers to safely disclose vulnerabilities to a software developer.",
+        "module": 8,
+        "lesson": "Unit 8"
+    },
+    {
+        "id": "191",
+        "term": "rules of engagement (ROE)",
+        "definition": "A definition of how a pen test will be executed and what constraints will be in place. This provides the pen tester with guidelines to consult as they conduct their tests so that they don\u2019t have to constantly ask management for permission to do something.",
+        "module": 8,
+        "lesson": "Unit 8"
+    },
+    {
+        "id": "192",
+        "term": "Security Content Automation Protocol (SCAP)",
+        "definition": "A NIST framework that outlines various accepted practices for automating vulnerability scanning.",
+        "module": 8,
+        "lesson": "Unit 8"
+    },
+    {
+        "id": "193",
+        "term": "software bill of materials (SBOM)",
+        "definition": "Inventory of third-party and open-source code components used in an application or package.",
+        "module": 8,
+        "lesson": "Unit 8"
+    },
+    {
+        "id": "194",
+        "term": "software composition analysis (SCA)",
+        "definition": "Tools designed to assist with identification of third-party and open-source code during software development and deployment.",
+        "module": 8,
+        "lesson": "Unit 8"
+    },
+    {
+        "id": "195",
+        "term": "static analysis",
+        "definition": "The process of reviewing uncompiled source code either manually or using automated tools.",
+        "module": 8,
+        "lesson": "Unit 8"
+    },
+    {
+        "id": "196",
+        "term": "tactics, techniques, and procedures (TTP)",
+        "definition": "Analysis of historical cyberattacks and adversary actions.",
+        "module": 8,
+        "lesson": "Unit 8"
+    },
+    {
+        "id": "197",
+        "term": "threat feed",
+        "definition": "Signatures and pattern-matching rules supplied to analysis platforms as an automated feed.",
+        "module": 8,
+        "lesson": "Unit 8"
+    },
+    {
+        "id": "198",
+        "term": "vulnerability feed",
+        "definition": "A synchronizable list of data and scripts used to check for vulnerabilities. Also referred to as plug-ins or network vulnerability tests (NVTs).",
+        "module": 8,
+        "lesson": "Unit 8"
+    },
+    {
+        "id": "199",
+        "term": "vulnerability scanner",
+        "definition": "Hardware or software configured with a list of known weaknesses and exploits and that can scan for their presence in a host OS or particular application.",
+        "module": 8,
+        "lesson": "Unit 8"
+    },
+    {
+        "id": "200",
+        "term": "zero-day",
+        "definition": "A vulnerability in software that is unpatched by the developer or an attack that exploits such a vulnerability.",
+        "module": 8,
+        "lesson": "Unit 8"
+    },
+    {
+        "id": "201",
+        "term": "baseline configuration",
+        "definition": "A collection of security and configuration settings that are to be applied to a particular system or network in the organization.",
+        "module": 9,
+        "lesson": "Unit 9"
+    },
+    {
+        "id": "202",
+        "term": "configuration baseline",
+        "definition": "Settings for services and policy configuration for a network appliance or for a server operating in a particular application role (web server, mail server, file/print server, and so on).",
+        "module": 9,
+        "lesson": "Unit 9"
+    },
+    {
+        "id": "203",
+        "term": "responsiveness",
+        "definition": "The ability of a system to process a task or workload within an acceptable amount of time.",
+        "module": 9,
+        "lesson": "Unit 9"
+    },
+    {
+        "id": "204",
+        "term": "secure baseline",
+        "definition": "Configuration guides, benchmarks, and best practices for deploying and maintaining a network device or application server in a secure state for its given role.",
+        "module": 9,
+        "lesson": "Unit 9"
+    },
+    {
+        "id": "205",
+        "term": "Simple Network Management Protocol (SNMP)",
+        "definition": "Application protocol used for monitoring and managing network devices. SNMP works over UDP ports 161 and 162 by default.",
+        "module": 9,
+        "lesson": "Unit 9"
+    },
+    {
+        "id": "206",
+        "term": "allow listing",
+        "definition": "A security configuration where access is denied to any entity (software process, IP/domain, and so on) unless the entity appears on an allow list.",
+        "module": 10,
+        "lesson": "Unit 10"
+    },
+    {
+        "id": "207",
+        "term": "antivirus scan (A-V)",
+        "definition": "Software capable of detecting and removing virus infections and (in most cases) other types of malware, such as worms, Trojans, rootkits, adware, spyware, password crackers, network mappers, DoS tools, and so on.",
+        "module": 10,
+        "lesson": "Unit 10"
+    },
+    {
+        "id": "208",
+        "term": "block list",
+        "definition": "A security configuration where access is generally permitted to a software process, IP/domain, or other subject unless it is listed as explicitly prohibited.",
+        "module": 10,
+        "lesson": "Unit 10"
+    },
+    {
+        "id": "209",
+        "term": "bluejacking",
+        "definition": "Sending an unsolicited message or picture message using a Bluetooth connection.",
+        "module": 10,
+        "lesson": "Unit 10"
+    },
+    {
+        "id": "210",
+        "term": "bluesnarfing",
+        "definition": "A wireless attack where an attacker gains access to unauthorized information on a device using a Bluetooth connection.",
+        "module": 10,
+        "lesson": "Unit 10"
+    },
+    {
+        "id": "211",
+        "term": "bring your own device (BYOD)",
+        "definition": "Security framework and tools to facilitate use of personally owned devices to access corporate networks and data.",
+        "module": 10,
+        "lesson": "Unit 10"
+    },
+    {
+        "id": "212",
+        "term": "choose your own device (CYOD)",
+        "definition": "An enterprise mobile device provisioning model where employees are offered a selection of corporate devices for work and, optionally, private use.",
+        "module": 10,
+        "lesson": "Unit 10"
+    },
+    {
+        "id": "213",
+        "term": "corporate owned, business only (COBO)",
+        "definition": "An enterprise mobile device provisioning model where the device is the property of the organization and personal use is prohibited.",
+        "module": 10,
+        "lesson": "Unit 10"
+    },
+    {
+        "id": "214",
+        "term": "corporate owned, personally enabled (COPE)",
+        "definition": "An enterprise mobile device provisioning model where the device remains the property of the organization, but certain personal use, such as private email, social networking, and web browsing, is permitted.",
+        "module": 10,
+        "lesson": "Unit 10"
+    },
+    {
+        "id": "215",
+        "term": "rooting",
+        "definition": "Gaining superuser-level access over an Android-based mobile device.",
+        "module": 10,
+        "lesson": "Unit 10"
+    },
+    {
+        "id": "216",
+        "term": "Security-Enhanced Linux (SELinux)",
+        "definition": "The default context-based permissions scheme provided with CentOS and Red Hat Enterprise Linux.",
+        "module": 10,
+        "lesson": "Unit 10"
+    },
+    {
+        "id": "217",
+        "term": "sideloading",
+        "definition": "Installing an app to a mobile device without using an app store.",
+        "module": 10,
+        "lesson": "Unit 10"
+    },
+    {
+        "id": "218",
+        "term": "tethering",
+        "definition": "Using the cellular data plan of a mobile device to provide Internet access to a laptop or PC. The PC can be tethered to the mobile by USB, Bluetooth, or Wi-Fi (a mobile hotspot).",
+        "module": 10,
+        "lesson": "Unit 10"
+    },
+    {
+        "id": "219",
+        "term": "Wi-Fi Protected Setup (WPS)",
+        "definition": "A feature of WPA and WPA2 that allows enrollment in a wireless network based on an eight-digit PIN.",
+        "module": 10,
+        "lesson": "Unit 10"
+    },
+    {
+        "id": "220",
+        "term": "application programming interface",
+        "definition": "Methods exposed by a script or program that allow other scripts or programs to use it. For example, an API enables software developers to access functions of the TCP/IP network stack under a particular operating system.",
+        "module": 11,
+        "lesson": "Unit 11"
+    },
+    {
+        "id": "221",
+        "term": "cookie",
+        "definition": "A text file used to store information about a user when they visit a website. Some sites use cookies to support user sessions.",
+        "module": 11,
+        "lesson": "Unit 11"
+    },
+    {
+        "id": "222",
+        "term": "cross-site request forgery (CSRF)",
+        "definition": "A malicious script hosted on the attacker\u2019s site that can exploit a session started on another site in the same browser.",
+        "module": 11,
+        "lesson": "Unit 11"
+    },
+    {
+        "id": "223",
+        "term": "cross-site scripting (XSS)",
+        "definition": "A malicious script hosted on the attacker\u2019s site or coded in a link injected onto a trusted site designed to compromise clients browsing the trusted site, circumventing the browser\u2019s security model of trusted zones.",
+        "module": 11,
+        "lesson": "Unit 11"
+    },
+    {
+        "id": "224",
+        "term": "data exposure",
+        "definition": "A software vulnerability where an attacker is able to circumvent access controls and retrieve confidential or sensitive data from the file system or database.",
+        "module": 11,
+        "lesson": "Unit 11"
+    },
+    {
+        "id": "225",
+        "term": "Secure File Transfer Protocol (SFTP)",
+        "definition": "A secure version of the File Transfer Protocol that uses a Secure Shell (SSH) tunnel as an encryption method to transfer, access, and manage files.",
+        "module": 11,
+        "lesson": "Unit 11"
+    },
+    {
+        "id": "226",
+        "term": "Sender Policy Framework (SPF)",
+        "definition": "A DNS record identifying hosts authorized to send mail for the domain.",
+        "module": 11,
+        "lesson": "Unit 11"
+    },
+    {
+        "id": "227",
+        "term": "server-side",
+        "definition": "In a web application, input data that is executed or validated as part of a script or process running on the server.",
+        "module": 11,
+        "lesson": "Unit 11"
+    },
+    {
+        "id": "228",
+        "term": "server-side request forgery (SSRF)",
+        "definition": "An attack where an attacker takes advantage of the trust established between the server and the resources it can access, including itself.",
+        "module": 11,
+        "lesson": "Unit 11"
+    },
+    {
+        "id": "229",
+        "term": "Simple Mail Transfer Protocol (SMTP)",
+        "definition": "Application protocol used to send mail between hosts on the Internet. Messages are sent between servers over TCP port 25 or submitted by a mail client over secure port TCP/587.",
+        "module": 11,
+        "lesson": "Unit 11"
+    },
+    {
+        "id": "230",
+        "term": "Simple Object Access Protocol (SOAP)",
+        "definition": "An XML-based web services protocol that is used to exchange messages.",
+        "module": 11,
+        "lesson": "Unit 11"
+    },
+    {
+        "id": "231",
+        "term": "structured exception handler (SEH)",
+        "definition": "A mechanism to account for unexpected error conditions that might arise during code execution. Effective error handling reduces the chances that a program could be exploited.",
+        "module": 11,
+        "lesson": "Unit 11"
+    },
+    {
+        "id": "232",
+        "term": "type-safe programming language",
+        "definition": "A program that enforces strict type-checking during compilation and ensures variables and data are used correctly. It prevents memory-related vulnerabilities and injection attacks.",
+        "module": 11,
+        "lesson": "Unit 11"
+    },
+    {
+        "id": "233",
+        "term": "uniform resource locator (URL)",
+        "definition": "An application-level addressing scheme for TCP/IP, allowing for human-readable resource addressing. For example: protocol://server/file, where \u201cprotocol\u201d is the type of resource (HTTP, FTP), \u201cserver\u201d is the name of the computer (www.microsoft.com), and \u201cfile\u201d is the name of the resource you wish to access.",
+        "module": 11,
+        "lesson": "Unit 11"
+    },
+    {
+        "id": "234",
+        "term": "Virtual Network Computing (VNC)",
+        "definition": "Remote access tool and protocol. VNC is the basis of macOS screen sharing.",
+        "module": 11,
+        "lesson": "Unit 11"
+    },
+    {
+        "id": "235",
+        "term": "web application firewall (WAF)",
+        "definition": "A firewall designed specifically to protect software running on web servers and their back-end databases from code injection and DoS attacks.",
+        "module": 11,
+        "lesson": "Unit 11"
+    },
+    {
+        "id": "236",
+        "term": "alert tuning",
+        "definition": "The process of adjusting detection and correlation rules to reduce incidence of false positives and low-priority alerts.",
+        "module": 12,
+        "lesson": "Unit 12"
+    },
+    {
+        "id": "237",
+        "term": "analysis",
+        "definition": "An incident response process in which indicators are assessed to determine validity, impact, and category.",
+        "module": 12,
+        "lesson": "Unit 12"
+    },
+    {
+        "id": "238",
+        "term": "anomalous behavior recognition",
+        "definition": "Systems that automatically detect users, hosts, and services that deviate from what is expected, or systems and training that encourage reporting of this by employees.",
+        "module": 12,
+        "lesson": "Unit 12"
+    },
+    {
+        "id": "239",
+        "term": "behavior-based detection",
+        "definition": "A network monitoring system that detects changes in normal operating data sequences and identifies abnormal sequences.",
+        "module": 12,
+        "lesson": "Unit 12"
+    },
+    {
+        "id": "240",
+        "term": "blocked content",
+        "definition": "A potential indicator of malicious activity where audit logs show unauthorized attempts to read or copy a file or other data.",
+        "module": 12,
+        "lesson": "Unit 12"
+    },
+    {
+        "id": "241",
+        "term": "call list",
+        "definition": "A document listing authorized contacts for notification and collaboration during a security incident.",
+        "module": 12,
+        "lesson": "Unit 12"
+    },
+    {
+        "id": "242",
+        "term": "chain of custody",
+        "definition": "Record of handling evidence from collection to presentation in court to disposal.",
+        "module": 12,
+        "lesson": "Unit 12"
+    },
+    {
+        "id": "243",
+        "term": "computer incident response team (CIRT)",
+        "definition": "Team with responsibility for incident response. The CIRT must have expertise across a number of business domains (IT, HR, legal, and marketing, for instance).",
+        "module": 12,
+        "lesson": "Unit 12"
+    },
+    {
+        "id": "244",
+        "term": "containment",
+        "definition": "An incident response process in which scope of affected systems is constrained using isolation, segmentation, and quarantine techniques and tools.",
+        "module": 12,
+        "lesson": "Unit 12"
+    },
+    {
+        "id": "245",
+        "term": "correlation",
+        "definition": "A function of log analysis that links log and state data to identify a pattern that should be logged or alerted as an event.",
+        "module": 12,
+        "lesson": "Unit 12"
+    },
+    {
+        "id": "246",
+        "term": "dashboard",
+        "definition": "A console presenting selected information in an easily digestible format, such as a visualization.",
+        "module": 12,
+        "lesson": "Unit 12"
+    },
+    {
+        "id": "247",
+        "term": "data acquisition",
+        "definition": "In digital forensics, the method and tools used to create a forensically sound copy of data from a source device, such as system memory or a hard disk.",
+        "module": 12,
+        "lesson": "Unit 12"
+    },
+    {
+        "id": "248",
+        "term": "dd command",
+        "definition": "Linux command that makes a bit-by-bit copy of an input file, typically used for disk imaging.",
+        "module": 12,
+        "lesson": "Unit 12"
+    },
+    {
+        "id": "249",
+        "term": "deduplication",
+        "definition": "A technique for removing duplicate copies of repeated data. In SIEM, the removal of redundant information provided by several monitored systems.",
+        "module": 12,
+        "lesson": "Unit 12"
+    },
+    {
+        "id": "250",
+        "term": "detection",
+        "definition": "An incident response process that correlates event data to determine whether they are indicators of an incident.",
+        "module": 12,
+        "lesson": "Unit 12"
+    },
+    {
+        "id": "251",
+        "term": "digital data",
+        "definition": "digital data using open, repeatable, and unbiased methods and tools.",
+        "module": 12,
+        "lesson": "Unit 12"
+    },
+    {
+        "id": "252",
+        "term": "resource consumption",
+        "definition": "A potential indicator of malicious activity where CPU, memory, storage, and/or network usage deviates from expected norms.",
+        "module": 12,
+        "lesson": "Unit 12"
+    },
+    {
+        "id": "253",
+        "term": "resource inaccessibility",
+        "definition": "A potential indicator of malicious activity where a file or service resource that should be available is inaccessible.",
+        "module": 12,
+        "lesson": "Unit 12"
+    },
+    {
+        "id": "254",
+        "term": "root cause analysis",
+        "definition": "A technique used to determine the true cause of the problem that, when removed, prevents the problem from occurring again.",
+        "module": 12,
+        "lesson": "Unit 12"
+    },
+    {
+        "id": "255",
+        "term": "security information and event management (SIEM)",
+        "definition": "A solution that provides real-time or near-real-time analysis of security alerts generated by network hardware and applications.",
+        "module": 12,
+        "lesson": "Unit 12"
+    },
+    {
+        "id": "256",
+        "term": "security log",
+        "definition": "A target for event data related to access control, such as user authentication and privilege use.",
+        "module": 12,
+        "lesson": "Unit 12"
+    },
+    {
+        "id": "257",
+        "term": "sensor",
+        "definition": "A monitor that records (or \u201csniffs\u201d) data from frames as they pass over network media, using methods such as a mirror port or TAP device.",
+        "module": 12,
+        "lesson": "Unit 12"
+    },
+    {
+        "id": "258",
+        "term": "signature-based detection",
+        "definition": "A network monitoring system that uses a predefined set of rules provided by a software vendor or security personnel to identify events that are unacceptable.",
+        "module": 12,
+        "lesson": "Unit 12"
+    },
+    {
+        "id": "259",
+        "term": "sinkhole",
+        "definition": "A DoS attack mitigation strategy that directs the traffic that is flooding a target IP address to a different network for analysis.",
+        "module": 12,
+        "lesson": "Unit 12"
+    },
+    {
+        "id": "260",
+        "term": "Snort",
+        "definition": "An open source NIDS. A subscription (\u201coinkcode\u201d) is required to obtain up-to-date rulesets, which allow the detection engine to identify the very latest threats. Non-subscribers can obtain community-authored rulesets.",
+        "module": 12,
+        "lesson": "Unit 12"
+    },
+    {
+        "id": "261",
+        "term": "syslog",
+        "definition": "Application protocol and event-logging format enabling different appliances and software applications to transmit logs or event records to a central server. Syslog works over UDP port 514 by default.",
+        "module": 12,
+        "lesson": "Unit 12"
+    },
+    {
+        "id": "262",
+        "term": "System Monitor",
+        "definition": "Software that tracks the health of a computer\u2019s subsystems using metrics reported by system hardware or sensors. This provides an alerting service for faults such as high temperature, chassis intrusion, and so on.",
+        "module": 12,
+        "lesson": "Unit 12"
+    },
+    {
+        "id": "263",
+        "term": "tabletop exercise",
+        "definition": "A discussion of simulated emergency situations and security incidents.",
+        "module": 12,
+        "lesson": "Unit 12"
+    },
+    {
+        "id": "264",
+        "term": "test access point (TAP)",
+        "definition": "A hardware device inserted into a cable run to copy frames for analysis.",
+        "module": 12,
+        "lesson": "Unit 12"
+    },
+    {
+        "id": "265",
+        "term": "threat hunting",
+        "definition": "A cybersecurity technique designed to detect the presence of threats that have not been discovered by normal security monitoring.",
+        "module": 12,
+        "lesson": "Unit 12"
+    },
+    {
+        "id": "266",
+        "term": "timeline",
+        "definition": "In digital forensics, a tool that shows the sequence of file system events within a source image in a graphical format.",
+        "module": 12,
+        "lesson": "Unit 12"
+    },
+    {
+        "id": "267",
+        "term": "trend analysis",
+        "definition": "The process of detecting patterns within a dataset over time, and using those patterns to make predictions about future events or to better understand past events.",
+        "module": 12,
+        "lesson": "Unit 12"
+    },
+    {
+        "id": "268",
+        "term": "user and entity behavior analytics (UEBA)",
+        "definition": "A system that can provide automated identification of suspicious activity by user accounts and computer hosts.",
+        "module": 12,
+        "lesson": "Unit 12"
+    },
+    {
+        "id": "269",
+        "term": "visualization",
+        "definition": "A widget showing records or metrics in a visual format, such as a graph or table.",
+        "module": 12,
+        "lesson": "Unit 12"
+    },
+    {
+        "id": "270",
+        "term": "write blocker",
+        "definition": "A forensic tool to prevent the capture or analysis device or workstation from changing data on a target disk or media.",
+        "module": 12,
+        "lesson": "Unit 12"
+    },
+    {
+        "id": "271",
+        "term": "adware",
+        "definition": "Software that records information about a PC and its user. Adware is used to describe software that the user has acknowledged can record information about their habits.",
+        "module": 13,
+        "lesson": "Unit 13"
+    },
+    {
+        "id": "272",
+        "term": "amplification attack",
+        "definition": "A network-based attack where the attacker dramatically increases the bandwidth sent to a victim during a DDoS attack by implementing an amplification factor.",
+        "module": 13,
+        "lesson": "Unit 13"
+    },
+    {
+        "id": "273",
+        "term": "arbitrary code execution",
+        "definition": "A vulnerability that allows an attacker to run their own code or a module that exploits such a vulnerability.",
+        "module": 13,
+        "lesson": "Unit 13"
+    },
+    {
+        "id": "274",
+        "term": "ARP poisoning",
+        "definition": "A network-based attack where an attacker with access to the target local network segment redirects an IP address to the MAC address of a computer that is not the intended recipient. This can be used to perform a variety of attacks, including DoS, spoofing, and on-path (previously known as man-in-the-middle).",
+        "module": 13,
+        "lesson": "Unit 13"
+    },
+    {
+        "id": "275",
+        "term": "backdoor",
+        "definition": "A mechanism for gaining access to a computer that bypasses or subverts the normal method of authentication.",
+        "module": 13,
+        "lesson": "Unit 13"
+    },
+    {
+        "id": "276",
+        "term": "botnet",
+        "definition": "A group of hosts or devices that has been infected by a control program called a bot, which enables attackers to exploit the hosts to mount attacks.",
+        "module": 13,
+        "lesson": "Unit 13"
+    },
+    {
+        "id": "277",
+        "term": "buffer overflow",
+        "definition": "An attack in which data goes past the boundary of the destination buffer and begins to corrupt adjacent memory. This can allow the attacker to crash the system or execute arbitrary code.",
+        "module": 13,
+        "lesson": "Unit 13"
+    },
+    {
+        "id": "278",
+        "term": "canonicalization attack",
+        "definition": "An attack method where input characters are encoded in such a way as to evade vulnerable input validation measures.",
+        "module": 13,
+        "lesson": "Unit 13"
+    },
+    {
+        "id": "279",
+        "term": "command and control (C2)",
+        "definition": "Infrastructure of hosts and services with which attackers direct, distribute, and control malware over botnets.",
+        "module": 13,
+        "lesson": "Unit 13"
+    },
+    {
+        "id": "280",
+        "term": "command injection",
+        "definition": "Where a threat actor is able to execute arbitrary shell commands on a host via a vulnerable web application.",
+        "module": 13,
+        "lesson": "Unit 13"
+    },
+    {
+        "id": "281",
+        "term": "covert channel",
+        "definition": "A type of attack that subverts network security systems and policies to transfer data without authorization or detection.",
+        "module": 13,
+        "lesson": "Unit 13"
+    },
+    {
+        "id": "282",
+        "term": "cryptominer",
+        "definition": "Malware that hijacks computer resources to create cryptocurrency.",
+        "module": 13,
+        "lesson": "Unit 13"
+    },
+    {
+        "id": "283",
+        "term": "sandbox",
+        "definition": "A computing environment that is isolated from a host system to guarantee that the environment runs in a controlled, secure fashion. Communication links between the sandbox and the host are usually completely prohibited so that malware or faulty software can be analyzed in isolation and without risk to the host.",
+        "module": 13,
+        "lesson": "Unit 13"
+    },
+    {
+        "id": "284",
+        "term": "shellcode",
+        "definition": "A lightweight block of malicious code that exploits a software vulnerability to gain initial access to a victim system.",
+        "module": 13,
+        "lesson": "Unit 13"
+    },
+    {
+        "id": "285",
+        "term": "spyware",
+        "definition": "Software that records information about a PC and its users, often installed without the user\u2019s consent.",
+        "module": 13,
+        "lesson": "Unit 13"
+    },
+    {
+        "id": "286",
+        "term": "Structured Query Language injection (SQL injection)",
+        "definition": "An attack that injects a database query into the input data directed at a server by accessing the client side of the application.",
+        "module": 13,
+        "lesson": "Unit 13"
+    },
+    {
+        "id": "287",
+        "term": "SYN flood",
+        "definition": "A DoS attack where the attacker sends numerous SYN requests to a target server, hoping to consume enough resources to prevent the transfer of legitimate traffic.",
+        "module": 13,
+        "lesson": "Unit 13"
+    },
+    {
+        "id": "288",
+        "term": "time-of-check to time-of-use (TOCTOU)",
+        "definition": "The potential vulnerability that occurs when there is a change between when an app checked a resource and when the app used the resource.",
+        "module": 13,
+        "lesson": "Unit 13"
+    },
+    {
+        "id": "289",
+        "term": "Trojan",
+        "definition": "A malicious software program hidden within an innocuous-seeming piece of software. Usually, the Trojan is used to try to compromise the security of the target computer.",
+        "module": 13,
+        "lesson": "Unit 13"
+    },
+    {
+        "id": "290",
+        "term": "vertical privilege escalation",
+        "definition": "When an attacker can perform functions that are normally assigned to users in higher roles, and often explicitly denied to the attacker.",
+        "module": 13,
+        "lesson": "Unit 13"
+    },
+    {
+        "id": "291",
+        "term": "virus",
+        "definition": "Malicious code inserted into an executable file image. The malicious code is executed when the file is run and can deliver a payload, such as attempting to infect other files.",
+        "module": 13,
+        "lesson": "Unit 13"
+    },
+    {
+        "id": "292",
+        "term": "worm",
+        "definition": "A type of malware that replicates between processes in system memory and can spread over client/server network connections.",
+        "module": 13,
+        "lesson": "Unit 13"
+    },
+    {
+        "id": "293",
+        "term": "artificial intelligence",
+        "definition": "The science of creating machines with the ability to develop problem-solving and analysis strategies without significant human direction or intervention.",
+        "module": 14,
+        "lesson": "Unit 14"
+    },
+    {
+        "id": "294",
+        "term": "change control",
+        "definition": "The process by which the need for change is recorded and approved.",
+        "module": 14,
+        "lesson": "Unit 14"
+    },
+    {
+        "id": "295",
+        "term": "change management",
+        "definition": "The process through which changes to the configuration of information systems are implemented as part of the organization\u2019s overall configuration management efforts.",
+        "module": 14,
+        "lesson": "Unit 14"
+    },
+    {
+        "id": "296",
+        "term": "configuration management",
+        "definition": "A process through which an organization\u2019s information systems components are kept in a controlled state that meets the organization\u2019s requirements, including those for security and compliance.",
+        "module": 14,
+        "lesson": "Unit 14"
+    },
+    {
+        "id": "297",
+        "term": "cybersecurity framework (CSF)",
+        "definition": "Standards, best practices, and guidelines for effective security risk management. Some frameworks are general in nature, while others are specific to industry or technology types.",
+        "module": 14,
+        "lesson": "Unit 14"
+    },
+    {
+        "id": "298",
+        "term": "dependencies",
+        "definition": "Resources and other services that must be available and running for a service to start.",
+        "module": 14,
+        "lesson": "Unit 14"
+    },
+    {
+        "id": "299",
+        "term": "software development life cycle (SDLC)",
+        "definition": "The processes of planning, analysis, design, implementation, and maintenance that often govern software and systems development.",
+        "module": 14,
+        "lesson": "Unit 14"
+    },
+    {
+        "id": "300",
+        "term": "standard configurations",
+        "definition": "In an IaC architecture, the property that an automation or orchestration action always produces the same result, regardless of the component\u2019s previous state.",
+        "module": 14,
+        "lesson": "Unit 14"
+    },
+    {
+        "id": "301",
+        "term": "standards",
+        "definition": "Expected outcome or state of a task that has been performed in accordance with policies and procedures. Standards can be determined internally or measured against external frameworks.",
+        "module": 14,
+        "lesson": "Unit 14"
+    },
+    {
+        "id": "302",
+        "term": "technical debt",
+        "definition": "Costs accrued by keeping an ineffective system or product in place, rather than replacing it with a better-engineered one.",
+        "module": 14,
+        "lesson": "Unit 14"
+    },
+    {
+        "id": "303",
+        "term": "version control",
+        "definition": "The practice of ensuring that the assets that make up a project are closely managed when it comes time to make changes.",
+        "module": 14,
+        "lesson": "Unit 14"
+    },
+    {
+        "id": "304",
+        "term": "workforce multiplier",
+        "definition": "A tool or automation that increases employee productivity, enabling them to perform more tasks to the same standard per unit of time.",
+        "module": 14,
+        "lesson": "Unit 14"
+    },
+    {
+        "id": "305",
+        "term": "acquisition/procurement",
+        "definition": "Policies and processes that ensure asset and service purchases and contracts are fully managed, secure, use authorized suppliers/vendors, and meet business goals.",
+        "module": 15,
+        "lesson": "Unit 15"
+    },
+    {
+        "id": "306",
+        "term": "annualized loss expectancy (ALE)",
+        "definition": "The total cost of a risk to an organization on an annual basis. This is determined by multiplying the SLE by the annual rate of occurrence (ARO).",
+        "module": 15,
+        "lesson": "Unit 15"
+    },
+    {
+        "id": "307",
+        "term": "annualized rate of occurrence (ARO)",
+        "definition": "In risk calculation, an expression of the probability/likelihood of a risk as the number of times per year a particular loss is expected to occur.",
+        "module": 15,
+        "lesson": "Unit 15"
+    },
+    {
+        "id": "308",
+        "term": "business continuity (BC)",
+        "definition": "A collection of processes that enable an organization to maintain normal business operations in the face of some adverse event.",
+        "module": 15,
+        "lesson": "Unit 15"
+    },
+    {
+        "id": "309",
+        "term": "business impact analysis (BIA)",
+        "definition": "Systematic activity that identifies organizational risks and determines their effect on ongoing, mission critical operations.",
+        "module": 15,
+        "lesson": "Unit 15"
+    },
+    {
+        "id": "310",
+        "term": "business partnership agreement (BPA)",
+        "definition": "Agreement by two companies to work together closely, such as the partner agreements that large IT companies set up with resellers and solution providers.",
+        "module": 15,
+        "lesson": "Unit 15"
+    },
+    {
+        "id": "311",
+        "term": "continuity of operations plan (COOP)",
+        "definition": "Identifies how business processes should deal with both minor and disaster-level disruption by ensuring that there is processing redundancy supporting the workflow.",
+        "module": 15,
+        "lesson": "Unit 15"
+    },
+    {
+        "id": "312",
+        "term": "detectability",
+        "definition": "A risk evaluation parameter that defines the likelihood of a company detecting a risk occurrence before it impacts the project, process, or end user.",
+        "module": 15,
+        "lesson": "Unit 15"
+    },
+    {
+        "id": "313",
+        "term": "residual risk",
+        "definition": "Risk that remains even after controls are put into place.",
+        "module": 15,
+        "lesson": "Unit 15"
+    },
+    {
+        "id": "314",
+        "term": "responsibility matrix",
+        "definition": "Identifies that responsibility for the implementation of security as applications, data, and workloads are transitioned into a cloud platform are shared between the customer and the cloud service provider (CSP).",
+        "module": 15,
+        "lesson": "Unit 15"
+    },
+    {
+        "id": "315",
+        "term": "risk",
+        "definition": "Likelihood and impact (or consequence) of a threat actor exercising a vulnerability.",
+        "module": 15,
+        "lesson": "Unit 15"
+    },
+    {
+        "id": "316",
+        "term": "risk acceptance",
+        "definition": "The response of determining that a risk is within the organization\u2019s appetite and no countermeasures other than ongoing monitoring is needed.",
+        "module": 15,
+        "lesson": "Unit 15"
+    },
+    {
+        "id": "317",
+        "term": "risk analysis",
+        "definition": "Process for qualifying or quantifying the likelihood and impact of a factor.",
+        "module": 15,
+        "lesson": "Unit 15"
+    },
+    {
+        "id": "318",
+        "term": "risk appetite",
+        "definition": "A strategic assessment of what level of residual risk is acceptable for an organization.",
+        "module": 15,
+        "lesson": "Unit 15"
+    },
+    {
+        "id": "319",
+        "term": "risk assessment",
+        "definition": "The process of identifying risks, analyzing them, developing a response strategy for them, and mitigating their future impact.",
+        "module": 15,
+        "lesson": "Unit 15"
+    },
+    {
+        "id": "320",
+        "term": "risk avoidance",
+        "definition": "In risk mitigation, the practice of ceasing activity that presents risk.",
+        "module": 15,
+        "lesson": "Unit 15"
+    },
+    {
+        "id": "321",
+        "term": "risk deterrence",
+        "definition": "In risk mitigation, the response of deploying security controls to reduce the likelihood and/or impact of a threat scenario.",
+        "module": 15,
+        "lesson": "Unit 15"
+    },
+    {
+        "id": "322",
+        "term": "risk exception",
+        "definition": "Category of risk management that uses alternate mitigating controls to control an accepted risk factor.",
+        "module": 15,
+        "lesson": "Unit 15"
+    },
+    {
+        "id": "323",
+        "term": "risk exemption",
+        "definition": "Category of risk management that accepts an unmitigated risk factor.",
+        "module": 15,
+        "lesson": "Unit 15"
+    },
+    {
+        "id": "324",
+        "term": "risk identification",
+        "definition": "Within overall risk assessment, the specific process of listing sources of risk due to threats and vulnerabilities.",
+        "module": 15,
+        "lesson": "Unit 15"
+    },
+    {
+        "id": "325",
+        "term": "risk management",
+        "definition": "The cyclical process of identifying, assessing, analyzing, and responding to risks.",
+        "module": 15,
+        "lesson": "Unit 15"
+    },
+    {
+        "id": "326",
+        "term": "risk mitigation",
+        "definition": "The response of reducing risk to fit within an organization\u2019s willingness to accept risk.",
+        "module": 15,
+        "lesson": "Unit 15"
+    },
+    {
+        "id": "327",
+        "term": "risk owner",
+        "definition": "An individual who is accountable for developing and implementing a risk response strategy for a risk documented in a risk register.",
+        "module": 15,
+        "lesson": "Unit 15"
+    },
+    {
+        "id": "328",
+        "term": "risk register",
+        "definition": "A document highlighting the results of risk assessments in an easily comprehensible format (such as a \u201ctraffic light\u201d grid). Its purpose is for department managers and technicians to understand risks associated with the workflows that they manage.",
+        "module": 15,
+        "lesson": "Unit 15"
+    },
+    {
+        "id": "329",
+        "term": "risk reporting",
+        "definition": "A periodic summary of relevant information about a project\u2019s current risks. It provides a summarized overview of known risks, realized risks, and their impact on the organization.",
+        "module": 15,
+        "lesson": "Unit 15"
+    },
+    {
+        "id": "330",
+        "term": "risk threshold",
+        "definition": "Boundary for types and/or levels of risk that can be accepted.",
+        "module": 15,
+        "lesson": "Unit 15"
+    },
+    {
+        "id": "331",
+        "term": "risk tolerance",
+        "definition": "Determines the thresholds that separate different levels of risk.",
+        "module": 15,
+        "lesson": "Unit 15"
+    },
+    {
+        "id": "332",
+        "term": "risk transference",
+        "definition": "In risk mitigation, the response of moving or sharing the responsibility of risk to another entity, such as by purchasing cybersecurity insurance.",
+        "module": 15,
+        "lesson": "Unit 15"
+    },
+    {
+        "id": "333",
+        "term": "service level agreement (SLA)",
+        "definition": "An agreement that sets the service requirements and expectations between a consumer and a provider.",
+        "module": 15,
+        "lesson": "Unit 15"
+    },
+    {
+        "id": "334",
+        "term": "simulation (testing)",
+        "definition": "A testing technique that replicates the conditions of a real-world disaster scenario or security incident.",
+        "module": 15,
+        "lesson": "Unit 15"
+    },
+    {
+        "id": "335",
+        "term": "single loss expectancy (SLE)",
+        "definition": "The amount that would be lost in a single occurrence of a particular risk factor.",
+        "module": 15,
+        "lesson": "Unit 15"
+    },
+    {
+        "id": "336",
+        "term": "statement of work (SOW)",
+        "definition": "A document that defines the expectations for a specific business arrangement.",
+        "module": 15,
+        "lesson": "Unit 15"
+    },
+    {
+        "id": "337",
+        "term": "system/process audit",
+        "definition": "An audit process with a wide scope, including assessment of supply chain, configuration, support, monitoring, and cybersecurity factors.",
+        "module": 15,
+        "lesson": "Unit 15"
+    },
+    {
+        "id": "338",
+        "term": "third-party risks",
+        "definition": "Vulnerabilities that arise from dependencies in business relationships with suppliers and customers.",
+        "module": 15,
+        "lesson": "Unit 15"
+    },
+    {
+        "id": "339",
+        "term": "work recovery time (WRT)",
+        "definition": "In disaster recovery, time additional to the RTO of individual systems to perform reintegration and testing of a restored or upgraded system following an event.",
+        "module": 15,
+        "lesson": "Unit 15"
+    },
+    {
+        "id": "340",
+        "term": "acceptable use policy (AUP)",
+        "definition": "A policy that governs employees\u2019 use of company equipment and Internet services. ISPs may also apply AUPs to their customers.",
+        "module": 16,
+        "lesson": "Unit 16"
+    },
+    {
+        "id": "341",
+        "term": "certification",
+        "definition": "An asset disposal technique that relies on a third party to use sanitization or destruction methods for data remnant removal, and provides documentary evidence that the process is complete and successful.",
+        "module": 16,
+        "lesson": "Unit 16"
+    },
+    {
+        "id": "342",
+        "term": "clean desk policy",
+        "definition": "An organizational policy that mandates employee work areas be free from potentially sensitive information; sensitive documents must not be left out where unauthorized personnel might see them.",
+        "module": 16,
+        "lesson": "Unit 16"
+    },
+    {
+        "id": "343",
+        "term": "code of conduct",
+        "definition": "Professional behavior depends on basic ethical standards, such as honesty and fairness. Some professions may have developed codes of ethics to cover difficult situations; some businesses may also have a code of ethics to communicate the values it expects its employees to practice.",
+        "module": 16,
+        "lesson": "Unit 16"
+    },
+    {
+        "id": "344",
+        "term": "computer-based training (CBT)",
+        "definition": "Training and education programs delivered using computer devices and e-learning instructional models and design.",
+        "module": 16,
+        "lesson": "Unit 16"
+    },
+    {
+        "id": "345",
+        "term": "conflict of interest",
+        "definition": "When an individual or organization has investments or obligations that could compromise their ability to act objectively, impartially, or in the best interest of another party.",
+        "module": 16,
+        "lesson": "Unit 16"
+    },
+    {
+        "id": "346",
+        "term": "data classification",
+        "definition": "The process of applying confidentiality and privacy labels to information.",
+        "module": 16,
+        "lesson": "Unit 16"
+    },
+    {
+        "id": "347",
+        "term": "data controller",
+        "definition": "In privacy regulations, the entity that determines why and how personal data is collected, stored, and used.",
+        "module": 16,
+        "lesson": "Unit 16"
+    },
+    {
+        "id": "348",
+        "term": "data custodian",
+        "definition": "An individual who is responsible for managing the system on which data assets are stored, including being responsible for enforcing access control, encryption, and backup/recovery measures.",
+        "module": 16,
+        "lesson": "Unit 16"
+    },
+    {
+        "id": "349",
+        "term": "data inventory",
+        "definition": "List of classified data or information stored or processed by a system.",
+        "module": 16,
+        "lesson": "Unit 16"
+    },
+    {
+        "id": "350",
+        "term": "data loss prevention (DLP)",
+        "definition": "A software solution that detects and prevents sensitive information from being stored on unauthorized systems or transmitted over unauthorized networks.",
+        "module": 16,
+        "lesson": "Unit 16"
+    },
+    {
+        "id": "351",
+        "term": "data owner",
+        "definition": "A senior (executive) role with ultimate responsibility for maintaining the confidentiality, integrity, and availability of an information asset.",
+        "module": 16,
+        "lesson": "Unit 16"
+    },
+    {
+        "id": "352",
+        "term": "data processor",
+        "definition": "In privacy regulations, an entity trusted with a copy of personal data to perform storage and/or analysis on behalf of the data collector.",
+        "module": 16,
+        "lesson": "Unit 16"
+    },
+    {
+        "id": "353",
+        "term": "data retention",
+        "definition": "The process an organization uses to maintain the existence of and control over certain data in order to comply with business policies and/or applicable laws and regulations.",
+        "module": 16,
+        "lesson": "Unit 16"
+    },
+    {
+        "id": "354",
+        "term": "data subject",
+        "definition": "An individual that is identified by privacy data.",
+        "module": 16,
+        "lesson": "Unit 16"
+    },
+    {
+        "id": "355",
+        "term": "destruction",
+        "definition": "An asset disposal technique that ensures that data remnants are rendered physically inaccessible and irrevocable, through degaussing, shredding, or incineration.",
+        "module": 16,
+        "lesson": "Unit 16"
+    },
+    {
+        "id": "356",
+        "term": "right to be forgotten",
+        "definition": "Principle of regulated privacy data that protects the data subject\u2019s ability to request its deletion.",
+        "module": 16,
+        "lesson": "Unit 16"
+    },
+    {
+        "id": "357",
+        "term": "sanitization",
+        "definition": "The process of thoroughly and completely removing data from a storage medium so that file remnants cannot be recovered.",
+        "module": 16,
+        "lesson": "Unit 16"
+    },
+    {
+        "id": "358",
+        "term": "Sarbanes-Oxley Act (SOX)",
+        "definition": "A law enacted in 2002 that dictates requirements for the storage and retention of documents relating to an organization\u2019s financial and business operations.",
+        "module": 16,
+        "lesson": "Unit 16"
+    },
+    {
+        "id": "359",
+        "term": "trade secrets",
+        "definition": "Intellectual property that gives a company a competitive advantage but hasn\u2019t been registered with a copyright, trademark, or patent.",
+        "module": 16,
+        "lesson": "Unit 16"
+    }
+];
+
+class HeuristicEngine {
+    constructor() {
+        this.masterDB = [];
+        this.activePool = [];
+        this.sessionStats = {
+            totalQueries: 0,
+            correctAnswers: 0,
+            engagementsPlayed: 0
+        };
+    }
+
+    init(databaseObj) {
+        this.masterDB = databaseObj || [];
+        console.log(`Loaded ${this.masterDB.length} terms from database.`);
+    }
+
+    // modules: array of module numbers, or "ALL"
+    startSession(modules) {
+        this.sessionStats = { totalQueries: 0, correctAnswers: 0, engagementsPlayed: 0 };
+        
+        // Filter database based on selected modules
+        let filteredDB = [];
+        if (modules === "ALL") {
+            filteredDB = [...this.masterDB];
+        } else {
+            filteredDB = this.masterDB.filter(term => modules.includes(term.module));
+        }
+
+        // Initialize active pool with base scalar weights
+        // Base weight = 10. 
+        this.activePool = filteredDB.map(item => ({
+            ...item,
+            weight: 10,
+            timesSeen: 0,
+            timesIncorrect: 0
+        }));
+
+        console.log(`Session started with ${this.activePool.length} terms.`);
+    }
+
+    // Generate an engagement of up to 15 terms using weighted random selection
+    generateEngagement(count = 15) {
+        if (this.activePool.length === 0) return [];
+
+        let engagement = [];
+        let poolCopy = [...this.activePool];
+
+        const targetCount = Math.min(count, poolCopy.length);
+
+        for (let i = 0; i < targetCount; i++) {
+            let totalWeight = poolCopy.reduce((sum, item) => sum + item.weight, 0);
+            let random = Math.random() * totalWeight;
+            let currentSum = 0;
+            
+            for (let j = 0; j < poolCopy.length; j++) {
+                currentSum += poolCopy[j].weight;
+                if (random <= currentSum) {
+                    engagement.push(poolCopy[j]);
+                    poolCopy.splice(j, 1); // Remove from copy so we don't draw duplicates in same engagement
+                    break;
+                }
+            }
+        }
+
+        this.sessionStats.engagementsPlayed++;
+        return engagement;
+    }
+
+    // Report results back to the engine to adjust weights
+    // results: array of objects { id: "term_id", correct: boolean }
+    processEngagementResults(results) {
+        results.forEach(res => {
+            const term = this.activePool.find(t => t.id === res.id);
+            if (term) {
+                term.timesSeen++;
+                this.sessionStats.totalQueries++;
+                
+                if (res.correct) {
+                    this.sessionStats.correctAnswers++;
+                    // Decrease weight slightly if correct, min weight 1
+                    term.weight = Math.max(1, term.weight - 2);
+                } else {
+                    term.timesIncorrect++;
+                    // Compounding penalty: base penalty + extra for each prior failure
+                    const penalty = 15 + (term.timesIncorrect * 5);
+                    term.weight += penalty;
+                }
+            }
+        });
+    }
+
+    getSessionStats() {
+        return {
+            ...this.sessionStats,
+            accuracy: this.sessionStats.totalQueries > 0 
+                ? Math.round((this.sessionStats.correctAnswers / this.sessionStats.totalQueries) * 100) 
+                : 0
+        };
+    }
+}
+
+// Export for usage
+window.HeuristicEngine = HeuristicEngine;
+
+// Game 1: The Decryptor (Speed Matching)
+class DecryptorGame {
+    constructor(containerId, onComplete) {
+        this.container = document.getElementById(containerId);
+        this.onComplete = onComplete;
+        this.terms = [];
+        this.currentIndex = 0;
+        this.results = [];
+        this.timer = null;
+        this.timeLeft = 15;
+        
+        // Setup CSS specific to this game
+        if (!document.getElementById('decryptor-styles')) {
+            const style = document.createElement('style');
+            style.id = 'decryptor-styles';
+            style.innerHTML = `
+                .decryptor-wrapper { display: flex; flex-direction: column; height: 100%; width: 100%; padding: 10px; }
+                .decryptor-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--green); padding-bottom: 10px; margin-bottom: 20px; }
+                .decryptor-title { color: var(--green); font-size: 1.5em; font-weight: 900; letter-spacing: 2px; }
+                .decryptor-timer { font-size: 2em; color: var(--pink); font-family: var(--font-mono); font-weight: bold; }
+                .decryptor-timer.warning { color: var(--red); animation: blink 1s infinite; }
+                @keyframes blink { 50% { opacity: 0.3; } }
+                
+                .decryptor-def-box { background: rgba(57, 255, 139, 0.1); border: 1px solid var(--green); padding: 20px; margin-bottom: 30px; min-height: 120px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 1.2em; }
+                
+                .decryptor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; flex: 1; }
+                .decryptor-term-btn { 
+                    background: rgba(0, 0, 0, 0.6); border: 1px solid #555; color: #fff; 
+                    padding: 15px; cursor: pointer; font-family: var(--font-mono); font-size: 1.1em; 
+                    transition: 0.2s; border-radius: 4px; display: flex; align-items: center; justify-content: center;
+                }
+                .decryptor-term-btn:hover { border-color: var(--green); box-shadow: 0 0 15px var(--green); color: var(--green); transform: scale(1.02); }
+                .decryptor-term-btn.correct { background: var(--green); color: black; box-shadow: 0 0 20px var(--green); }
+                .decryptor-term-btn.incorrect { background: var(--red); color: white; border-color: var(--red); }
+            `;
+            document.head.appendChild(style);
+        }
+    }
+
+    start(terms) {
+        this.terms = terms;
+        this.currentIndex = 0;
+        this.results = [];
+        this.renderNext();
+    }
+
+    renderNext() {
+        if (this.currentIndex >= this.terms.length) {
+            this.endGame();
+            return;
+        }
+
+        const currentTerm = this.terms[this.currentIndex];
+        
+        // Generate distractors (4 random terms from the current pool, ensuring the correct one is included)
+        let options = [currentTerm];
+        let poolCopy = [...this.terms].filter(t => t.id !== currentTerm.id);
+        
+        // Shuffle poolCopy
+        poolCopy.sort(() => 0.5 - Math.random());
+        
+        // Take up to 5 distractors
+        options = options.concat(poolCopy.slice(0, 5));
+        
+        // Shuffle options
+        options.sort(() => 0.5 - Math.random());
+
+        this.container.innerHTML = `
+            <div class="decryptor-wrapper">
+                <div class="decryptor-header">
+                    <div class="decryptor-title">DECRYPTOR v1.0</div>
+                    <div class="decryptor-timer" id="decrypt-timer">15.0</div>
+                    <div>Item: ${this.currentIndex + 1} / ${this.terms.length}</div>
+                </div>
+                <div class="decryptor-def-box">
+                    <div id="decrypt-def">${currentTerm.definition}</div>
+                </div>
+                <div class="decryptor-grid" id="decrypt-options">
+                    ${options.map(opt => `<button class="decryptor-term-btn" onclick="window.currentGameObject.handleSelection('${opt.id}', this)">${opt.term}</button>`).join('')}
+                </div>
+            </div>
+        `;
+
+        this.timeLeft = 15.0;
+        this.startTimer();
+        window.currentGameObject = this; // Global reference for onclick
+    }
+
+    startTimer() {
+        clearInterval(this.timer);
+        const timerEl = document.getElementById('decrypt-timer');
+        this.timer = setInterval(() => {
+            this.timeLeft -= 0.1;
+            if (this.timeLeft <= 0) {
+                this.timeLeft = 0;
+                clearInterval(this.timer);
+                timerEl.innerText = "0.0";
+                this.handleTimeout();
+            } else {
+                timerEl.innerText = this.timeLeft.toFixed(1);
+                if (this.timeLeft <= 3) {
+                    timerEl.classList.add('warning');
+                }
+            }
+        }, 100);
+    }
+
+    handleSelection(selectedId, btnElement) {
+        clearInterval(this.timer);
+        const currentTerm = this.terms[this.currentIndex];
+        const isCorrect = selectedId === currentTerm.id;
+        
+        this.results.push({
+            id: currentTerm.id,
+            correct: isCorrect
+        });
+
+        // Disable all buttons
+        const btns = document.querySelectorAll('.decryptor-term-btn');
+        btns.forEach(b => b.disabled = true);
+
+        if (isCorrect) {
+            btnElement.classList.add('correct');
+            // Can optionally trigger the global showFB here if we want
+            if(window.showFB) window.showFB('✓', '#39ff8b');
+        } else {
+            btnElement.classList.add('incorrect');
+            if(window.showFB) window.showFB('X', '#ff3b5c');
+            // Highlight correct one
+            btns.forEach(b => {
+                if (b.innerText === currentTerm.term) {
+                    b.classList.add('correct');
+                }
+            });
+        }
+
+        setTimeout(() => {
+            this.currentIndex++;
+            this.renderNext();
+        }, 1000);
+    }
+
+    handleTimeout() {
+        const currentTerm = this.terms[this.currentIndex];
+        this.results.push({
+            id: currentTerm.id,
+            correct: false
+        });
+        
+        if(window.showFB) window.showFB('TIME', '#ff3b5c');
+
+        const btns = document.querySelectorAll('.decryptor-term-btn');
+        btns.forEach(b => {
+            b.disabled = true;
+            if (b.innerText === currentTerm.term) {
+                b.classList.add('correct');
+            }
+        });
+
+        setTimeout(() => {
+            this.currentIndex++;
+            this.renderNext();
+        }, 1000);
+    }
+
+    endGame() {
+        this.container.innerHTML = `<h2 style="color:var(--green);">ENGAGEMENT COMPLETE</h2><p>Processing metrics...</p>`;
+        setTimeout(() => {
+            this.onComplete(this.results);
+        }, 1000);
+    }
+}
+
+// Game 2: Terminal Ping (Swipe / Binary Choice)
+class TerminalPingGame {
+    constructor(containerId, onComplete) {
+        this.container = document.getElementById(containerId);
+        this.onComplete = onComplete;
+        this.terms = [];
+        this.currentIndex = 0;
+        this.results = [];
+        this.timer = null;
+        this.timeLeft = 10.0;
+        this.currentIsMatch = true;
+        this.keydownHandler = this.handleKeyPress.bind(this);
+        
+        if (!document.getElementById('ping-styles')) {
+            const style = document.createElement('style');
+            style.id = 'ping-styles';
+            style.innerHTML = `
+                .ping-wrapper { display: flex; flex-direction: column; height: 100%; width: 100%; padding: 10px; align-items: center; }
+                .ping-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--blue); padding-bottom: 10px; margin-bottom: 30px; width: 100%; }
+                .ping-title { color: var(--blue); font-size: 1.5em; font-weight: 900; letter-spacing: 2px; }
+                .ping-timer { font-size: 2em; color: #fff; font-family: var(--font-mono); font-weight: bold; }
+                .ping-timer.warning { color: #ff9900; animation: blink 1s infinite; }
+                
+                .ping-card { 
+                    background: rgba(34, 211, 238, 0.05); border: 2px solid var(--blue); 
+                    padding: 40px 20px; border-radius: 10px; width: 100%; max-width: 600px;
+                    text-align: center; box-shadow: 0 0 30px rgba(34, 211, 238, 0.2);
+                    margin-bottom: 40px;
+                }
+                .ping-term { font-size: 2em; color: #fff; font-weight: bold; margin-bottom: 20px; border-bottom: 1px dashed rgba(255,255,255,0.2); padding-bottom: 20px; }
+                .ping-def { font-size: 1.3em; color: #ccc; min-height: 100px; display: flex; align-items: center; justify-content: center; }
+                
+                .ping-controls { display: flex; gap: 30px; width: 100%; max-width: 600px; }
+                .ping-btn { 
+                    flex: 1; padding: 20px; font-size: 1.2em; font-weight: bold; cursor: pointer;
+                    border: 2px solid transparent; border-radius: 5px; transition: 0.2s;
+                    text-transform: uppercase; letter-spacing: 2px; background: rgba(0,0,0,0.8);
+                }
+                .ping-btn.match { color: var(--green); border-color: var(--green); }
+                .ping-btn.match:hover:not(:disabled) { background: var(--green); color: #000; box-shadow: 0 0 20px var(--green); }
+                .ping-btn.mismatch { color: var(--red); border-color: var(--red); }
+                .ping-btn.mismatch:hover:not(:disabled) { background: var(--red); color: #000; box-shadow: 0 0 20px var(--red); }
+                .ping-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+            `;
+            document.head.appendChild(style);
+        }
+    }
+
+    start(terms) {
+        this.terms = terms;
+        this.currentIndex = 0;
+        this.results = [];
+        window.addEventListener('keydown', this.keydownHandler);
+        this.renderNext();
+    }
+
+    renderNext() {
+        if (this.currentIndex >= this.terms.length) {
+            this.endGame();
+            return;
+        }
+
+        const currentTerm = this.terms[this.currentIndex];
+        
+        // 50% chance to be a match
+        this.currentIsMatch = Math.random() > 0.5;
+        let displayedDef = currentTerm.definition;
+        
+        if (!this.currentIsMatch && this.terms.length > 1) {
+            // Pick a random definition from another term
+            let otherTerms = this.terms.filter(t => t.id !== currentTerm.id);
+            displayedDef = otherTerms[Math.floor(Math.random() * otherTerms.length)].definition;
+        }
+
+        this.container.innerHTML = `
+            <div class="ping-wrapper">
+                <div class="ping-header">
+                    <div class="ping-title">TERMINAL PING v1.0</div>
+                    <div class="ping-timer" id="ping-timer">10.0</div>
+                    <div>Link: ${this.currentIndex + 1} / ${this.terms.length}</div>
+                </div>
+                <div class="ping-card">
+                    <div class="ping-term">${currentTerm.term}</div>
+                    <div class="ping-def">${displayedDef}</div>
+                </div>
+                <div class="ping-controls">
+                    <button class="ping-btn match" id="btn-match" onclick="window.currentGameInstance.makeChoice(true)">&#8592; MATCH</button>
+                    <button class="ping-btn mismatch" id="btn-mismatch" onclick="window.currentGameInstance.makeChoice(false)">MISMATCH &#8594;</button>
+                </div>
+            </div>
+        `;
+
+        this.timeLeft = 10.0;
+        this.startTimer();
+        window.currentGameInstance = this; // Bind to window so inline onclick works
+    }
+
+    startTimer() {
+        clearInterval(this.timer);
+        const timerEl = document.getElementById('ping-timer');
+        this.timer = setInterval(() => {
+            this.timeLeft -= 0.1;
+            if (this.timeLeft <= 0) {
+                this.timeLeft = 0;
+                clearInterval(this.timer);
+                timerEl.innerText = "0.0";
+                this.handleTimeout();
+            } else {
+                timerEl.innerText = this.timeLeft.toFixed(1);
+                if (this.timeLeft <= 2) {
+                    timerEl.classList.add('warning');
+                }
+            }
+        }, 100);
+    }
+
+    handleKeyPress(e) {
+        if (this.timeLeft <= 0) return;
+        if (e.key === 'ArrowLeft') {
+            this.makeChoice(true);
+        } else if (e.key === 'ArrowRight') {
+            this.makeChoice(false);
+        }
+    }
+
+    makeChoice(userChoseMatch) {
+        clearInterval(this.timer);
+        const currentTerm = this.terms[this.currentIndex];
+        const isCorrect = (userChoseMatch === this.currentIsMatch);
+        
+        this.results.push({
+            id: currentTerm.id,
+            correct: isCorrect
+        });
+
+        // Disable buttons
+        const btnMatch = document.getElementById('btn-match');
+        const btnMismatch = document.getElementById('btn-mismatch');
+        if(btnMatch) btnMatch.disabled = true;
+        if(btnMismatch) btnMismatch.disabled = true;
+
+        if (isCorrect) {
+            if(window.showFB) window.showFB('✓', '#39ff8b');
+        } else {
+            if(window.showFB) window.showFB('X', '#ff3b5c');
+        }
+
+        setTimeout(() => {
+            this.currentIndex++;
+            this.renderNext();
+        }, 800);
+    }
+
+    handleTimeout() {
+        const currentTerm = this.terms[this.currentIndex];
+        this.results.push({
+            id: currentTerm.id,
+            correct: false
+        });
+        
+        if(window.showFB) window.showFB('TIME', '#ff3b5c');
+
+        const btnMatch = document.getElementById('btn-match');
+        const btnMismatch = document.getElementById('btn-mismatch');
+        if(btnMatch) btnMatch.disabled = true;
+        if(btnMismatch) btnMismatch.disabled = true;
+
+        setTimeout(() => {
+            this.currentIndex++;
+            this.renderNext();
+        }, 800);
+    }
+
+    endGame() {
+        window.removeEventListener('keydown', this.keydownHandler);
+        this.container.innerHTML = `<h2 style="color:var(--blue);">CONNECTION TERMINATED</h2><p>Parsing telemetry...</p>`;
+        setTimeout(() => {
+            this.onComplete(this.results);
+        }, 1000);
+    }
+}
+
+// Game 3: Packet Inspector (Shooter / Falling Objects)
+class PacketInspectorGame {
+    constructor(containerId, onComplete) {
+        this.container = document.getElementById(containerId);
+        this.onComplete = onComplete;
+        this.terms = [];
+        this.currentIndex = 0;
+        this.results = [];
+        this.animationFrame = null;
+        this.resizeHandler = this.resizeCanvas.bind(this);
+        
+        if (!document.getElementById('inspector-styles')) {
+            const style = document.createElement('style');
+            style.id = 'inspector-styles';
+            style.innerHTML = `
+                .pi-wrapper { display: flex; flex-direction: column; height: 100%; width: 100%; position: relative; }
+                .pi-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--purple); padding: 10px; margin-bottom: 10px; flex-shrink: 0; }
+                .pi-title { color: var(--purple); font-size: 1.5em; font-weight: 900; letter-spacing: 2px; }
+                
+                .pi-game-area { flex: 1; position: relative; overflow: hidden; border: 1px solid #333; background: #0a0e12; cursor: crosshair; border-radius: 5px; }
+                #pi-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+                
+                .pi-base { 
+                    position: absolute; bottom: 0; left: 0; width: 100%; 
+                    background: rgba(34, 211, 238, 0.1); border-top: 2px solid var(--purple);
+                    padding: 15px; text-align: center; z-index: 2;
+                    min-height: 100px; display: flex; align-items: center; justify-content: center;
+                }
+                .pi-def-text { font-size: 1.3em; font-weight: bold; color: #fff; pointer-events: none; }
+                
+                .pi-turret {
+                    position: absolute; bottom: 100px; left: 50%; transform: translateX(-50%);
+                    width: 40px; height: 40px; background: var(--purple);
+                    clip-path: polygon(50% 0%, 0% 100%, 100% 100%); z-index: 2; pointer-events: none;
+                }
+            `;
+            document.head.appendChild(style);
+        }
+    }
+
+    start(terms) {
+        this.terms = terms;
+        this.currentIndex = 0;
+        this.results = [];
+        this.buildLayout();
+        window.addEventListener('resize', this.resizeHandler);
+        this.renderNext();
+    }
+
+    buildLayout() {
+        this.container.innerHTML = `
+            <div class="pi-wrapper">
+                <div class="pi-header">
+                    <div class="pi-title">PACKET INSPECTOR v1.0</div>
+                    <div id="pi-progress">Packet: 1 / ${this.terms.length}</div>
+                </div>
+                <div class="pi-game-area" id="pi-game-area">
+                    <canvas id="pi-canvas"></canvas>
+                    <div class="pi-turret" id="pi-turret"></div>
+                    <div class="pi-base">
+                        <div class="pi-def-text" id="pi-def"></div>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        this.canvas = document.getElementById('pi-canvas');
+        this.ctx = this.canvas.getContext('2d');
+        this.gameArea = document.getElementById('pi-game-area');
+        this.turret = document.getElementById('pi-turret');
+        
+        this.gameArea.addEventListener('mousemove', (e) => {
+            if(this.termResolved) return;
+            const rect = this.gameArea.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            this.turret.style.left = `${x}px`;
+        });
+        
+        this.gameArea.addEventListener('click', (e) => {
+            this.handleClick(e);
+        });
+
+        this.resizeCanvas();
+    }
+
+    resizeCanvas() {
+        if (!this.gameArea || !this.canvas) return;
+        const rect = this.gameArea.getBoundingClientRect();
+        this.canvas.width = rect.width;
+        this.canvas.height = rect.height;
+    }
+
+    layoutPacket(opt, maxTextWidth) {
+        const text = opt.term;
+        const fontSize = text.length > 30 ? 14 : (text.length > 18 ? 16 : 18);
+        this.ctx.font = 'bold ' + fontSize + 'px "JetBrains Mono", monospace';
+        const words = text.split(' ');
+        const lines = [];
+        let cur = '';
+        for (const w of words) {
+            const test = cur ? cur + ' ' + w : w;
+            if (this.ctx.measureText(test).width > maxTextWidth && cur) {
+                lines.push(cur); cur = w;
+            } else { cur = test; }
+        }
+        if (cur) lines.push(cur);
+        if (lines.length > 3) { lines.length = 3; lines[2] += '…'; }
+        let maxW = 0;
+        for (const ln of lines) maxW = Math.max(maxW, this.ctx.measureText(ln).width);
+        const lineHeight = fontSize + 7;
+        const width = Math.min(Math.ceil(maxW) + 30, this.canvas.width - 40);
+        const height = Math.max(42, lines.length * lineHeight + 16);
+        return { lines, fontSize, lineHeight, width, height };
+    }
+
+    renderNext() {
+        if (this.currentIndex >= this.terms.length) {
+            this.endGame();
+            return;
+        }
+
+        const progEl = document.getElementById('pi-progress');
+        if (!progEl) { this.isAnimating = false; if (this.animationFrame) cancelAnimationFrame(this.animationFrame); return; }
+        progEl.innerText = `Packet: ${this.currentIndex + 1} / ${this.terms.length}`;
+        
+        const currentTerm = this.terms[this.currentIndex];
+        document.getElementById('pi-def').innerText = currentTerm.definition;
+
+        // Generate packets (1 correct, 3 distractors)
+        let poolCopy = [...this.terms].filter(t => t.id !== currentTerm.id);
+        poolCopy.sort(() => 0.5 - Math.random());
+        let options = [currentTerm, ...poolCopy.slice(0, 3)];
+        options.sort(() => 0.5 - Math.random());
+
+        this.packets = [];
+        const padding = 20;
+        const maxTextWidth = Math.min(this.canvas.width - padding * 2 - 20, 360);
+        const layouts = options.map(opt => this.layoutPacket(opt, maxTextWidth));
+        const sectionWidth = (this.canvas.width - padding * 2) / options.length;
+        
+        options.forEach((opt, i) => {
+            const L = layouts[i];
+            const slotMin = padding + (i * sectionWidth);
+            const slotMax = slotMin + sectionWidth - L.width;
+            let x = slotMax > slotMin ? (slotMin + Math.random() * (slotMax - slotMin)) : slotMin;
+            x = Math.max(padding, Math.min(x, this.canvas.width - padding - L.width));
+            
+            const y = -L.height - (Math.random() * 220); // Stagger drops
+            
+            this.packets.push({
+                id: opt.id,
+                text: opt.term,
+                lines: L.lines,
+                fontSize: L.fontSize,
+                lineHeight: L.lineHeight,
+                x: x,
+                y: y,
+                width: L.width,
+                height: L.height,
+                speed: 0.5 + (Math.random() * 0.4), // Fall speed slightly randomized
+                isTarget: opt.id === currentTerm.id,
+                destroyed: false
+            });
+        });
+
+        this.lasers = [];
+        this.particles = [];
+        this.isAnimating = true;
+        this.termResolved = false;
+
+        if (this.animationFrame) cancelAnimationFrame(this.animationFrame);
+        this.lastTime = performance.now();
+        this.gameLoop(this.lastTime);
+    }
+
+    gameLoop(time) {
+        if (!this.isAnimating) return;
+        
+        const deltaTime = time - this.lastTime;
+        this.lastTime = time;
+        
+        this.update(deltaTime);
+        this.draw();
+        
+        if (this.isAnimating) {
+            this.animationFrame = requestAnimationFrame((t) => this.gameLoop(t));
+        }
+    }
+
+    update(dt) {
+        // Adjust for ~60fps
+        const timeScale = dt / 16.66;
+
+        if (!this.termResolved) {
+            let targetHitBottom = false;
+            this.packets.forEach(p => {
+                if (!p.destroyed) {
+                    p.y += p.speed * timeScale;
+                    
+                    // 100px for the definition base at the bottom
+                    if (p.y + p.height > this.canvas.height - 100) { 
+                        if (p.isTarget) {
+                            targetHitBottom = true;
+                        } else {
+                            p.destroyed = true; // distractors just dissolve safely
+                        }
+                    }
+                }
+            });
+
+            if (targetHitBottom) {
+                // If correct term hits firewall without being shot, it's a fail
+                this.resolveTerm(false, false);
+            }
+        }
+
+        // Update lasers
+        this.lasers.forEach(l => {
+            l.life -= dt;
+        });
+        this.lasers = this.lasers.filter(l => l.life > 0);
+
+        // Update particles (Explosions)
+        this.particles.forEach(p => {
+            p.x += p.vx * timeScale;
+            p.y += p.vy * timeScale;
+            p.life -= dt;
+        });
+        this.particles = this.particles.filter(p => p.life > 0);
+    }
+
+    draw() {
+        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        
+        // Draw grid background for cyberpunk feel
+        this.ctx.strokeStyle = 'rgba(34, 211, 238, 0.1)';
+        this.ctx.lineWidth = 1;
+        for(let i=0; i<this.canvas.width; i+=50) {
+            this.ctx.beginPath(); this.ctx.moveTo(i, 0); this.ctx.lineTo(i, this.canvas.height); this.ctx.stroke();
+        }
+        for(let i=0; i<this.canvas.height; i+=50) {
+            this.ctx.beginPath(); this.ctx.moveTo(0, i); this.ctx.lineTo(this.canvas.width, i); this.ctx.stroke();
+        }
+
+        // Draw packets
+        this.ctx.textAlign = 'center';
+        this.ctx.textBaseline = 'middle';
+        
+        this.packets.forEach(p => {
+            if (!p.destroyed) {
+                // Main box (auto-sized to the wrapped term)
+                this.ctx.fillStyle = 'rgba(0, 0, 0, 0.8)';
+                this.ctx.strokeStyle = this.termResolved ? '#555' : '#22d3ee';
+                this.ctx.lineWidth = 2;
+                this.ctx.fillRect(p.x, p.y, p.width, p.height);
+                this.ctx.strokeRect(p.x, p.y, p.width, p.height);
+                
+                // Wrapped text, vertically centered
+                this.ctx.fillStyle = this.termResolved ? '#888' : '#fff';
+                this.ctx.font = 'bold ' + p.fontSize + 'px "JetBrains Mono", monospace';
+                const cx = p.x + p.width / 2;
+                const n = p.lines.length;
+                const startY = p.y + p.height / 2 - ((n - 1) * p.lineHeight) / 2;
+                for (let i = 0; i < n; i++) {
+                    this.ctx.fillText(p.lines[i], cx, startY + i * p.lineHeight);
+                }
+            }
+        });
+
+        // Draw lasers
+        this.lasers.forEach(l => {
+            this.ctx.beginPath();
+            this.ctx.moveTo(l.startX, l.startY);
+            this.ctx.lineTo(l.endX, l.endY);
+            this.ctx.strokeStyle = l.color;
+            this.ctx.lineWidth = 4;
+            this.ctx.stroke();
+        });
+
+        // Draw particles
+        this.particles.forEach(p => {
+            this.ctx.fillStyle = p.color;
+            this.ctx.globalAlpha = p.life / p.maxLife;
+            this.ctx.beginPath();
+            this.ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            this.ctx.fill();
+        });
+        this.ctx.globalAlpha = 1.0;
+    }
+
+    handleClick(e) {
+        if (this.termResolved) return;
+        
+        const rect = this.canvas.getBoundingClientRect();
+        const mouseX = e.clientX - rect.left;
+        const mouseY = e.clientY - rect.top;
+
+        // Origin of laser is the tip of the turret
+        const turretRect = this.turret.getBoundingClientRect();
+        const startX = turretRect.left - rect.left + turretRect.width/2;
+        const startY = turretRect.top - rect.top;
+
+        // Check collision (iterate backwards so we hit top-most drawn object first)
+        let hitPacket = null;
+        for (let i = this.packets.length - 1; i >= 0; i--) {
+            let p = this.packets[i];
+            if (!p.destroyed && mouseX >= p.x && mouseX <= p.x + p.width && mouseY >= p.y && mouseY <= p.y + p.height) {
+                hitPacket = p;
+                break;
+            }
+        }
+
+        if (hitPacket) {
+            const isCorrect = hitPacket.isTarget;
+            const laserColor = isCorrect ? '#39ff8b' : '#ff3b5c';
+            
+            // Fire laser
+            this.lasers.push({
+                startX: startX, startY: startY,
+                endX: hitPacket.x + hitPacket.width/2, 
+                endY: hitPacket.y + hitPacket.height/2,
+                color: laserColor,
+                life: 300 // stays visible for 300ms
+            });
+            
+            this.createExplosion(hitPacket.x + hitPacket.width/2, hitPacket.y + hitPacket.height/2, laserColor);
+            hitPacket.destroyed = true;
+            
+            // Mark resolved
+            this.resolveTerm(isCorrect, true);
+        } else {
+            // Missed entirely, just shoot a laser to the mouse point
+            this.lasers.push({
+                startX: startX, startY: startY,
+                endX: mouseX, endY: mouseY,
+                color: '#22d3ee',
+                life: 150
+            });
+        }
+    }
+
+    createExplosion(x, y, color) {
+        for (let i = 0; i < 25; i++) {
+            this.particles.push({
+                x: x, y: y,
+                vx: (Math.random() - 0.5) * 15,
+                vy: (Math.random() - 0.5) * 15,
+                size: Math.random() * 5 + 2,
+                color: color,
+                life: 500 + Math.random() * 500,
+                maxLife: 1000
+            });
+        }
+    }
+
+    resolveTerm(isCorrect, userClicked) {
+        this.termResolved = true;
+        const currentTerm = this.terms[this.currentIndex];
+        
+        this.results.push({
+            id: currentTerm.id,
+            correct: isCorrect
+        });
+
+        if (isCorrect) {
+            if(window.showFB) window.showFB('✓', '#39ff8b');
+        } else {
+            // Highlight the correct packet before destruction? 
+            // Better yet, just show the feedback layer
+            if (!userClicked) {
+                if(window.showFB) window.showFB('BREACH', '#ff3b5c');
+            } else {
+                if(window.showFB) window.showFB('X', '#ff3b5c');
+            }
+        }
+
+        // Wait a brief moment for explosions to clear before advancing
+        setTimeout(() => {
+            this.isAnimating = false;
+            this.currentIndex++;
+            this.renderNext();
+        }, 1200);
+    }
+
+    endGame() {
+        if (this.animationFrame) cancelAnimationFrame(this.animationFrame);
+        window.removeEventListener('resize', this.resizeHandler);
+        
+        this.container.innerHTML = `<h2 style="color:var(--purple); text-align:center; margin-top:100px;">INSPECTION COMPLETE</h2><p style="text-align:center;">Analyzing packet traces...</p>`;
+        
+        setTimeout(() => {
+            this.onComplete(this.results);
+        }, 1000);
+    }
+}
+
+// Game 4: Firewall Breach (Sorting / Tower Defense)
+class FirewallBreachGame {
+    constructor(containerId, onComplete) {
+        this.container = document.getElementById(containerId);
+        this.onComplete = onComplete;
+        this.terms = [];
+        this.results = [];
+        this.currentIndex = 0;
+        this.draggedTerm = null;
+        
+        if (!document.getElementById('firewall-styles')) {
+            const style = document.createElement('style');
+            style.id = 'firewall-styles';
+            style.innerHTML = `
+                .fb-wrapper { display: flex; flex-direction: column; height: 100%; width: 100%; position: relative; overflow: hidden; background: #0c1013; }
+                .fb-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--blue); padding: 10px; flex-shrink: 0; background: rgba(34, 211, 238, 0.05); }
+                .fb-title { color: var(--blue); font-size: 1.5em; font-weight: 900; letter-spacing: 2px; }
+                
+                .fb-sky { flex: 1; position: relative; }
+                
+                .fb-falling-term { 
+                    position: absolute; padding: 15px 25px; background: #000; border: 2px solid var(--blue);
+                    color: #fff; font-weight: bold; border-radius: 4px; cursor: grab; z-index: 10;
+                    box-shadow: 0 0 15px rgba(34, 211, 238, 0.3); white-space: nowrap; user-select: none;
+                    font-family: var(--font-mono); transition: border-color 0.2s, box-shadow 0.2s;
+                    font-size: 1.5em;
+                }
+                .fb-falling-term:active { cursor: grabbing; border-color: var(--pink); box-shadow: 0 0 20px var(--pink); }
+                
+                .fb-firewall { 
+                    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; 
+                    padding: 10px; background: rgba(0,0,0,0.8); border-top: 2px solid var(--green);
+                    min-height: 250px; flex-shrink: 0;
+                }
+                .fb-bucket { 
+                    border: 2px dashed #444; border-radius: 8px; display: flex; flex-direction: column; 
+                    align-items: center; justify-content: center; padding: 15px; text-align: center;
+                    transition: 0.3s; position: relative; background: rgba(255, 255, 255, 0.02);
+                }
+                .fb-bucket.active { border-color: var(--blue); background: rgba(34, 211, 238, 0.1); }
+                .fb-bucket.correct { border-color: var(--green); background: rgba(57, 255, 139, 0.1); }
+                .fb-bucket.wrong { border-color: var(--red); background: rgba(255, 59, 92, 0.1); }
+                
+                .fb-bucket-def { font-size: 1.6em; color: #ccc; line-height: 1.2; font-weight: bold; }
+                .fb-bucket-label { position: absolute; top: -10px; background: #0c1013; padding: 0 10px; color: var(--green); font-size: 0.7em; font-weight: 900; }
+            `;
+            document.head.appendChild(style);
+        }
+    }
+
+    start(terms) {
+        this.terms = terms;
+        this.results = [];
+        this.currentIndex = 0;
+        this.renderBatch();
+    }
+
+    renderBatch() {
+        if (this.currentIndex >= this.terms.length) {
+            this.endGame();
+            return;
+        }
+
+        // We process in batches of 3
+        this.currentBatch = this.terms.slice(this.currentIndex, this.currentIndex + 3);
+        this.batchResults = [];
+        
+        this.container.innerHTML = `
+            <div class="fb-wrapper" id="fb-wrapper">
+                <div class="fb-header">
+                    <div class="fb-title">FIREWALL BREACH v1.0</div>
+                    <div>Sector: ${Math.floor(this.currentIndex / 3) + 1} / ${Math.ceil(this.terms.length / 3)}</div>
+                </div>
+                <div class="fb-sky" id="fb-sky"></div>
+                <div class="fb-firewall" id="fb-firewall">
+                    ${this.currentBatch.map((t, i) => `
+                        <div class="fb-bucket" id="bucket-${i}" data-id="${t.id}">
+                            <div class="fb-bucket-label">GATEWAY 0${i+1}</div>
+                            <div class="fb-bucket-def">${t.definition}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `;
+
+        this.sky = document.getElementById('fb-sky');
+        // Add 2 second pause before terms start falling
+        setTimeout(() => {
+            this.spawnFallingTerms();
+        }, 2000);
+    }
+
+    spawnFallingTerms() {
+        const shuffled = [...this.currentBatch].sort(() => Math.random() - 0.5);
+        
+        shuffled.forEach((term, index) => {
+            const el = document.createElement('div');
+            el.className = 'fb-falling-term';
+            el.innerText = term.term;
+            el.dataset.id = term.id;
+            
+            // Random horizontal start
+            const x = 50 + (Math.random() * (this.sky.offsetWidth - 300));
+            el.style.left = `${x}px`;
+            el.style.top = `-50px`;
+            
+            this.sky.appendChild(el);
+            
+            // Animation logic (Decreased by 30%: old was 0.4-0.8, new is 0.28-0.56)
+            el._speed = 0.28 + (Math.random() * 0.28);
+            el._pos = -50;
+            
+            const fall = () => {
+                if (el.dataset.caught === "true") return;        // placed in a bucket -> stop for good
+                if (el.dataset.dragging === "true") {            // held by pointer -> pause falling, keep loop alive
+                    requestAnimationFrame(fall);
+                    return;
+                }
+                el._pos += el._speed;
+                el.style.top = `${el._pos}px`;
+                
+                if (el._pos > this.sky.offsetHeight) {
+                    // Breach!
+                    this.handleResult(term.id, null);
+                    el.remove();
+                } else {
+                    requestAnimationFrame(fall);
+                }
+            };
+            
+            // Stagger spawn
+            setTimeout(() => requestAnimationFrame(fall), index * 2000);
+            
+            this.makeDraggable(el);
+        });
+    }
+
+    makeDraggable(el) {
+        let offsetX, offsetY;
+        
+        const onMove = (e) => {
+            const clientX = e.type === 'touchmove' ? e.touches[0].clientX : e.clientX;
+            const clientY = e.type === 'touchmove' ? e.touches[0].clientY : e.clientY;
+            
+            const skyRect = this.sky.getBoundingClientRect();
+            el.style.left = `${clientX - skyRect.left - offsetX}px`;
+            el.style.top = `${clientY - skyRect.top - offsetY}px`;
+            
+            // Highlight closest bucket
+            const buckets = document.querySelectorAll('.fb-bucket');
+            buckets.forEach(b => b.classList.remove('active'));
+            const hoverBucket = this.getBucketAt(clientX, clientY);
+            if (hoverBucket) hoverBucket.classList.add('active');
+        };
+
+        const onEnd = (e) => {
+            document.removeEventListener('mousemove', onMove);
+            document.removeEventListener('mouseup', onEnd);
+            document.removeEventListener('touchmove', onMove);
+            document.removeEventListener('touchend', onEnd);
+            
+            const clientX = e.type === 'touchend' ? e.changedTouches[0].clientX : e.clientX;
+            const clientY = e.type === 'touchend' ? e.changedTouches[0].clientY : e.clientY;
+            
+            const bucket = this.getBucketAt(clientX, clientY);
+            if (bucket) {
+                el.dataset.caught = "true";
+                this.handleResult(el.dataset.id, bucket.dataset.id);
+                el.remove();
+            } else {
+                // Dropped outside a bucket -> resume falling from where it was released.
+                el._pos = parseFloat(el.style.top) || el._pos;
+                el.dataset.dragging = "false";
+            }
+        };
+
+        el.onmousedown = (e) => {
+            el.dataset.caught = "false";
+            el.dataset.dragging = "true";
+            const rect = el.getBoundingClientRect();
+            offsetX = e.clientX - rect.left;
+            offsetY = e.clientY - rect.top;
+            document.addEventListener('mousemove', onMove);
+            document.addEventListener('mouseup', onEnd);
+        };
+
+        el.ontouchstart = (e) => {
+            el.dataset.caught = "false";
+            el.dataset.dragging = "true";
+            const rect = el.getBoundingClientRect();
+            offsetX = e.touches[0].clientX - rect.left;
+            offsetY = e.touches[0].clientY - rect.top;
+            document.addEventListener('touchmove', onMove);
+            document.addEventListener('touchend', onEnd);
+        };
+    }
+
+    getBucketAt(x, y) {
+        const buckets = document.querySelectorAll('.fb-bucket');
+        for (let b of buckets) {
+            const r = b.getBoundingClientRect();
+            if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) return b;
+        }
+        return null;
+    }
+
+    handleResult(termId, bucketId) {
+        const isCorrect = termId === bucketId;
+        
+        // Add to batch results
+        if (!this.batchResults.find(r => r.id === termId)) {
+            this.batchResults.push({ id: termId, correct: isCorrect });
+            this.results.push({ id: termId, correct: isCorrect });
+            
+            // Visual feedback on bucket
+            const bucket = document.querySelector(`.fb-bucket[data-id="${bucketId}"]`);
+            if (bucket) {
+                bucket.classList.add(isCorrect ? 'correct' : 'wrong');
+                setTimeout(() => {
+                    bucket.classList.remove('correct', 'wrong', 'active');
+                }, 800);
+            }
+            
+            if (isCorrect) {
+                if(window.showFB) window.showFB('✓', '#39ff8b');
+            } else {
+                if(window.showFB) window.showFB('BREACH', '#ff3b5c');
+            }
+        }
+
+        // If batch of 3 is done, move to next
+        if (this.batchResults.length === this.currentBatch.length) {
+            setTimeout(() => {
+                this.currentIndex += 3;
+                this.renderBatch();
+            }, 1000);
+        }
+    }
+
+    endGame() {
+        this.container.innerHTML = `<h2 style="color:var(--red); text-align:center; margin-top:100px;">FIREWALL SECURED</h2><p style="text-align:center;">Patching vulnerabilities...</p>`;
+        setTimeout(() => {
+            this.onComplete(this.results);
+        }, 1000);
+    }
+}
+
+// Game 5: Core Meltdown (Elite - Reaction Matrix)
+class CoreMeltdownGame {
+    constructor(containerId, onComplete) {
+        this.container = document.getElementById(containerId);
+        this.onComplete = onComplete;
+        this.terms = [];
+        this.results = [];
+        this.strikes = 0;
+        this.maxStrikes = 3;
+        this.timer = null;
+        this.phaseTimer = null;
+        this.phaseTimeLeft = 10000; // 10 seconds per phase
+        this.activeDefIndex = 0;
+        
+        if (!document.getElementById('meltdown-styles')) {
+            const style = document.createElement('style');
+            style.id = 'meltdown-styles';
+            style.innerHTML = `
+                .cm-wrapper { display: flex; flex-direction: column; height: 100%; width: 100%; background: #0d0f12; border: 2px solid var(--red); box-sizing: border-box; }
+                .cm-header { display: flex; justify-content: space-between; align-items: center; padding: 15px; background: rgba(255, 59, 92, 0.15); border-bottom: 2px solid var(--red); }
+                .cm-title { color: var(--red); font-size: 1.5em; font-weight: 900; letter-spacing: 3px; animation: cm-pulse 2s infinite; }
+                @keyframes cm-pulse { 0% { opacity: 1; } 50% { opacity: 0.6; } 100% { opacity: 1; } }
+                
+                .cm-stats { display: flex; gap: 20px; font-weight: bold; font-family: var(--font-mono); font-size: 1.2em; }
+                .cm-strike { color: var(--red); }
+                
+                .cm-main { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 20px; flex: 1; overflow: hidden; }
+                
+                .cm-def-column { display: flex; flex-direction: column; gap: 10px; }
+                .cm-def-card { 
+                    background: #10161c; border: 2px solid #333; padding: 15px; min-height: 100px; 
+                    display: flex; align-items: center; justify-content: center; text-align: center;
+                    transition: 0.3s; position: relative; font-size: 2.2em; opacity: 0.5;
+                }
+                .cm-def-card.active { 
+                    border-color: var(--red); background: rgba(255, 59, 92, 0.1); opacity: 1; 
+                    box-shadow: 0 0 20px rgba(255, 59, 92, 0.2); transform: scale(1.02);
+                }
+                .cm-progress-bar { 
+                    position: absolute; bottom: 0; left: 0; height: 4px; background: var(--red); 
+                    width: 100%; transition: width 0.1s linear; 
+                }
+
+                .cm-term-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+                .cm-term-btn { 
+                    background: #000; border: 2px solid var(--blue); color: var(--blue); 
+                    padding: 15px; font-weight: bold; cursor: pointer; font-family: var(--font-mono);
+                    transition: 0.2s; font-size: 2em; display: flex; align-items: center; justify-content: center; text-align: center;
+                }
+                .cm-term-btn:hover { background: var(--blue); color: #000; box-shadow: 0 0 15px var(--blue); }
+                .cm-term-btn:active { transform: scale(0.95); }
+                .cm-term-btn.wrong { background: var(--red); border-color: var(--red); color: #fff; }
+                .cm-term-btn.correct { background: var(--green); border-color: var(--green); color: #000; }
+            `;
+            document.head.appendChild(style);
+        }
+    }
+
+    start(terms) {
+        this.terms = terms; // 15 terms from engine
+        this.results = [];
+        this.strikes = 0;
+        this.currentIndex = 0;
+        this.activePool = []; // Current 4 terms being matched
+        this.distractors = []; // Other terms to fill the 8 grid spots
+        
+        window.currentGameObject = this; // Explicitly bind for inline onclick handlers
+        this.renderLayout();
+        this.loadNextBatch();
+    }
+
+    renderLayout() {
+        this.container.innerHTML = `
+            <div class="cm-wrapper">
+                <div class="cm-header">
+                    <div class="cm-title">CORE MELTDOWN v1.0 [ELITE]</div>
+                    <div class="cm-stats">
+                        <div id="cm-strikes" class="cm-strike">STRIKES: ---</div>
+                        <div id="cm-progress">STATUS: NOMINAL</div>
+                    </div>
+                </div>
+                <div class="cm-main">
+                    <div class="cm-def-column" id="cm-defs"></div>
+                    <div class="cm-term-grid" id="cm-terms"></div>
+                </div>
+            </div>
+        `;
+        this.updateStrikesUI();
+    }
+
+    updateStrikesUI() {
+        let str = "";
+        for(let i=0; i<this.maxStrikes; i++) {
+            str += i < this.strikes ? "☒ " : "☐ ";
+        }
+        document.getElementById('cm-strikes').innerText = `STRIKES: ${str}`;
+    }
+
+    loadNextBatch() {
+        if (this.currentIndex >= this.terms.length || this.strikes >= this.maxStrikes) {
+            this.endGame();
+            return;
+        }
+
+        // Pull up to 4 definitions for the left column
+        const remainingCount = this.terms.length - this.currentIndex;
+        const batchSize = Math.min(4, remainingCount);
+        this.activePool = this.terms.slice(this.currentIndex, this.currentIndex + batchSize);
+        
+        // Fill the 8-term grid with active terms + distractors from the master set
+        let gridTerms = [...this.activePool];
+        let others = this.terms.filter(t => !this.activePool.find(ap => ap.id === t.id));
+        others.sort(() => 0.5 - Math.random());
+        
+        while(gridTerms.length < 8 && others.length > 0) {
+            gridTerms.push(others.pop());
+        }
+        
+        // Final shuffle of grid
+        gridTerms.sort(() => 0.5 - Math.random());
+
+        // Render Defs
+        const defCol = document.getElementById('cm-defs');
+        defCol.innerHTML = this.activePool.map((t, i) => `
+            <div class="cm-def-card" id="cm-def-${i}">
+                ${t.definition}
+                <div class="cm-progress-bar" id="cm-bar-${i}" style="width:0%"></div>
+            </div>
+        `).join('');
+
+        // Render Grid
+        const termGrid = document.getElementById('cm-terms');
+        termGrid.innerHTML = gridTerms.map(t => `
+            <button class="cm-term-btn" onclick="window.currentGameObject.handleGuess('${t.id}', this)">${t.term}</button>
+        `).join('');
+
+        this.activeDefIndex = 0;
+        this.startPhase();
+    }
+
+    startPhase() {
+        if (this.strikes >= this.maxStrikes) {
+            this.endGame();
+            return;
+        }
+
+        // Mark active
+        const cards = document.querySelectorAll('.cm-def-card');
+        cards.forEach((c, i) => {
+            if(i === this.activeDefIndex) c.classList.add('active');
+            else c.classList.remove('active');
+        });
+
+        this.phaseTimeLeft = 10000;
+        this.updatePhaseTimer();
+    }
+
+    updatePhaseTimer() {
+        clearInterval(this.phaseTimer);
+        const start = Date.now();
+        
+        this.phaseTimer = setInterval(() => {
+            const elapsed = Date.now() - start;
+            this.phaseTimeLeft = 10000 - elapsed;
+            
+            const bar = document.getElementById(`cm-bar-${this.activeDefIndex}`);
+            if (bar) {
+                bar.style.width = `${(this.phaseTimeLeft / 10000) * 100}%`;
+            }
+
+            if (this.phaseTimeLeft <= 0) {
+                clearInterval(this.phaseTimer);
+                this.handleTimeout();
+            }
+        }, 50);
+    }
+
+    handleGuess(termId, btn) {
+        if (this.strikes >= this.maxStrikes) return;
+        
+        const targetTerm = this.activePool[this.activeDefIndex];
+        const isCorrect = termId === targetTerm.id;
+
+        clearInterval(this.phaseTimer);
+
+        if (isCorrect) {
+            btn.classList.add('correct');
+            this.results.push({ id: targetTerm.id, correct: true });
+            if(window.showFB) window.showFB('✓', '#39ff8b');
+            
+            // Success - move to next definition in the batch
+            setTimeout(() => {
+                this.resolveActiveDef();
+            }, 500);
+        } else {
+            btn.classList.add('wrong');
+            this.strikes++;
+            this.updateStrikesUI();
+            this.results.push({ id: targetTerm.id, correct: false });
+            if(window.showFB) window.showFB('STRIKE', '#ff3b5c');
+            
+            setTimeout(() => {
+                btn.classList.remove('wrong');
+                this.resolveActiveDef();
+            }, 500);
+        }
+    }
+
+    handleTimeout() {
+        const targetTerm = this.activePool[this.activeDefIndex];
+        this.results.push({ id: targetTerm.id, correct: false });
+        this.strikes++;
+        this.updateStrikesUI();
+        if(window.showFB) window.showFB('MISS', '#ff3b5c');
+        
+        this.resolveActiveDef();
+    }
+
+    resolveActiveDef() {
+        const bar = document.getElementById(`cm-bar-${this.activeDefIndex}`);
+        if(bar) bar.style.width = '0%';
+        
+        this.activeDefIndex++;
+        
+        if (this.activeDefIndex >= this.activePool.length || this.strikes >= this.maxStrikes) {
+            // Batch finished
+            this.currentIndex += this.activePool.length;
+            setTimeout(() => this.loadNextBatch(), 500);
+        } else {
+            // Next def in same batch
+            this.startPhase();
+        }
+    }
+
+    endGame() {
+        clearInterval(this.phaseTimer);
+        const isFailure = this.strikes >= this.maxStrikes;
+        const color = isFailure ? '#ff3b5c' : '#39ff8b';
+        const msg = isFailure ? "CORE MELTDOWN: SYSTEM OFFLINE" : "CORE STABILIZED: MISSION SUCCESS";
+        
+        this.container.innerHTML = `
+            <div style="text-align:center; padding-top:100px;">
+                <h2 style="color:${color}; font-size:2.5em; letter-spacing:5px;">${msg}</h2>
+                <p>Telemetry sync in progress...</p>
+            </div>
+        `;
+        
+        // Ensure any remaining terms in the current engagement are marked as incorrect if we crashed out
+        while(this.results.length < this.terms.length) {
+             const t = this.terms[this.results.length];
+             this.results.push({ id: t.id, correct: false });
+        }
+
+        setTimeout(() => {
+            this.onComplete(this.results);
+        }, 1500);
+    }
+}
+
+
+    const engine = new HeuristicEngine();
+    let currentGameType = "";
+    let currentGameInstance = null;
+
+    // Define global feedback function for games to use
+    window.showFB = function(char, color) {
+        // We will create the fb-layer dynamically if it doesn't exist
+        let layer = document.getElementById('fb-layer');
+        if (!layer) {
+            layer = document.createElement('div');
+            layer.id = 'fb-layer';
+            layer.innerHTML = '<div id="fb-icon"></div>';
+            document.body.appendChild(layer);
+            
+            // Add styles if missing
+            const style = document.createElement('style');
+            style.innerHTML = `
+                #fb-layer { position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; z-index: 999999; pointer-events: none; opacity: 0; }
+                #fb-icon { font-size: 300px; font-weight: 900; filter: drop-shadow(0 0 50px black); }
+                .animate-pop { animation: popFade 1.5s ease-out forwards; }
+                @keyframes popFade { 0% { transform: scale(0.2); opacity: 0; } 20% { transform: scale(1); opacity: 1; } 80% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.4); opacity: 0; } }
+            `;
+            document.head.appendChild(style);
+        }
+        
+        const icon = document.getElementById('fb-icon');
+        layer.style.opacity = '1';
+        icon.innerText = char; icon.style.color = color;
+        icon.classList.remove('animate-pop');
+        void icon.offsetWidth; 
+        icon.classList.add('animate-pop');
+        setTimeout(() => { layer.style.opacity = '0'; }, 1500);
+    }
+
+    window.onload = () => {
+        engine.init(window.masterDatabase);
+    };
+
+    function toggleAllModules(cb) {
+        const checkboxes = document.querySelectorAll('.mod-checkbox');
+        checkboxes.forEach(c => {
+            c.checked = cb.checked;
+            c.disabled = cb.checked;
+        });
+    }
+
+    function startSession() {
+        const allMod = document.getElementById('mod-all').checked;
+        let selectedMods = [];
+        
+        if (allMod) {
+            selectedMods = "ALL";
+        } else {
+            const checkboxes = document.querySelectorAll('.mod-checkbox:checked');
+            checkboxes.forEach(c => selectedMods.push(parseInt(c.value)));
+        }
+
+        if (selectedMods !== "ALL" && selectedMods.length === 0) {
+            alert("Warning: Select at least one module or the Master Deck.");
+            return;
+        }
+
+        const gameRadios = document.querySelectorAll('input[name="game-type"]');
+        for (const radio of gameRadios) {
+            if (radio.checked) currentGameType = radio.value;
+        }
+
+        engine.startSession(selectedMods);
+        
+        document.getElementById('menu-view').style.display = 'none';
+        document.getElementById('game-view').style.display = 'flex';
+        
+        nextEngagement();
+    }
+
+    function nextEngagement() {
+        document.getElementById('next-eng-btn').disabled = true;
+        const engagement = engine.generateEngagement(15);
+        
+        if (engagement.length === 0) {
+            alert("No terms found in selection.");
+            return;
+        }
+
+        updateStatsBar();
+
+        if (currentGameType === "decryptor") {
+            currentGameInstance = new DecryptorGame('game-container', (results) => {
+                handleRoundComplete(results);
+            });
+            currentGameInstance.start(engagement);
+        } else if (currentGameType === "terminal-ping") {
+            currentGameInstance = new TerminalPingGame('game-container', (results) => {
+                handleRoundComplete(results);
+            });
+            currentGameInstance.start(engagement);
+        } else if (currentGameType === "packet-inspector") {
+            currentGameInstance = new PacketInspectorGame('game-container', (results) => {
+                handleRoundComplete(results);
+            });
+            currentGameInstance.start(engagement);
+        } else if (currentGameType === "firewall-breach") {
+            currentGameInstance = new FirewallBreachGame('game-container', (results) => {
+                handleRoundComplete(results);
+            });
+            currentGameInstance.start(engagement);
+        } else if (currentGameType === "core-meltdown") {
+            currentGameInstance = new CoreMeltdownGame('game-container', (results) => {
+                handleRoundComplete(results);
+            });
+            currentGameInstance.start(engagement);
+        } else {
+            // Placeholder for the other games
+            const container = document.getElementById('game-container');
+            container.innerHTML = `
+                <div style="text-align:center;">
+                    <h2 style="color:var(--pink)">[ ${currentGameType.toUpperCase()} ]</h2>
+                    <p>Engagement ${engine.sessionStats.engagementsPlayed} Loaded.</p>
+                    <p>Term count: ${engagement.length}</p>
+                    <p style="color:var(--blue)"><i>(Game Module Not Yet Installed)</i></p>
+                    <button class="nav-control" onclick="handleRoundComplete(mockResults(${engagement.length}))" style="margin-top:20px;">SIMULATE ROUND COMPLETE</button>
+                </div>
+            `;
+        }
+    }
+
+    function mockResults(count) {
+        // Just for placeholder simulations
+        return engine.activePool.slice(0, count).map(t => ({ id: t.id, correct: Math.random() > 0.3 }));
+    }
+
+    function handleRoundComplete(results) {
+        engine.processEngagementResults(results);
+        updateStatsBar();
+        document.getElementById('next-eng-btn').disabled = false;
+        document.getElementById('game-container').innerHTML = `
+            <div style="text-align:center;">
+                <h2 style="color:var(--green); font-size:2.5em; letter-spacing: 5px;">ENGAGEMENT SECURED</h2>
+                <p style="font-size:1.2em;">Metrics synchronized with Heuristic Engine.</p>
+            </div>
+        `;
+    }
+
+    function updateStatsBar() {
+        const stats = engine.getSessionStats();
+        document.getElementById('session-acc').innerText = `ACCURACY: ${stats.correctAnswers}/${stats.totalQueries} (${stats.accuracy}%)`;
+        document.getElementById('engagement-counter').innerText = `ENGAGEMENT: ${stats.engagementsPlayed}`;
+    }
+
+    function endSession() {
+        const stats = engine.getSessionStats();
+        document.getElementById('final-engagements').innerText = stats.engagementsPlayed;
+        document.getElementById('final-total').innerText = stats.totalQueries;
+        document.getElementById('final-correct').innerText = stats.correctAnswers;
+        document.getElementById('final-percent').innerText = stats.accuracy;
+        document.getElementById('session-overlay').style.display = 'flex';
+    }
+
+
+// --- FORCED GLOBAL BRIDGE ---
+window.startSession = startSession;
+window.nextEngagement = nextEngagement;
+window.endSession = endSession;
+window.handleRoundComplete = handleRoundComplete;
+window.toggleAllModules = toggleAllModules;
+window.showFB = showFB;
+
+setTimeout(() => {
+    if (window.masterDatabase) {
+        engine.init(window.masterDatabase);
+        logDebug('SYS_STABLE_V6');
+    } else {
+        logDebug('DB_MISSING_FATAL');
+    }
+}, 200);
+</script>
+
+</body>
+</html>
